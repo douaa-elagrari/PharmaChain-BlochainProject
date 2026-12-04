@@ -1,0 +1,17 @@
+CERTIFICATE OF ANALYSIS (demo document)
+========================================
+Product        : Amoxicillin 1 g — 12 tablets
+GTIN           : 06118000200012
+Batch / lot    : AMX-26B007
+Quantity       : 120 boxes
+Manufacturer   : Atlas Pharma Labs
+Manufactured   : 2026-10-19
+Expiry         : 2028-05-26
+
+Test                     Specification        Result
+Assay                    95.0 – 105.0 %       99.4 %
+Dissolution (30 min)     ≥ 80 %               91 %
+Uniformity of dosage     AV ≤ 15              4.2
+Microbial limits         TAMC ≤ 10³ cfu/g     < 10 cfu/g
+
+Released by the Qualified Person.

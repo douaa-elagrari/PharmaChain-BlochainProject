@@ -1,0 +1,32 @@
+{
+  "name": "pharmachain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PharmaChain \u2014 on-chain pharmaceutical anti-counterfeit verification",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas": "REPORT_GAS=true hardhat test",
+    "chain": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "seed": "hardhat run scripts/seed.js --network localhost",
+    "frontend": "npm --prefix frontend run dev",
+    "setup": "npm install && npm --prefix frontend install",
+    "demo": "concurrently -k -n chain,app -c blue,green \"hardhat node --hostname 127.0.0.1\" \"wait-on tcp:127.0.0.1:8545 && npm run deploy:local && npm run seed && npm run frontend\""
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "concurrently": "^9.2.5",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.24.3",
+    "wait-on": "^9.5.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

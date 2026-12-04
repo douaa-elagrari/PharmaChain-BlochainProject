@@ -1,0 +1,17 @@
+CERTIFICATE OF ANALYSIS (demo document)
+========================================
+Product        : Insulin glargine 100 U/mL — 5 pens
+GTIN           : 06119000400016
+Batch / lot    : INS-26D003
+Quantity       : 60 boxes
+Manufacturer   : Cedar Generics
+Manufactured   : 2026-11-25
+Expiry         : 2026-12-28
+
+Test                     Specification        Result
+Assay                    95.0 – 105.0 %       99.4 %
+Dissolution (30 min)     ≥ 80 %               91 %
+Uniformity of dosage     AV ≤ 15              4.2
+Microbial limits         TAMC ≤ 10³ cfu/g     < 10 cfu/g
+
+Released by the Qualified Person.

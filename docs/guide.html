@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PharmaChain — Complete Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --teal:#0f9488; --teal2:#0d7d73; --tealsoft:#e5f6f4; --navy:#0b1d30; --ink:#0f1b2d; --ink2:#44546a; --muted:#7a8899; --line:#dfe6ee;
+          --red:#c62828; --redsoft:#fdecec; --amber:#b45309; --ambersoft:#fff4e0; --green:#15803d; --greensoft:#e7f7ec; --blue:#2563eb; --bluesoft:#e8efff; --purple:#7c3aed; --purplesoft:#f1eaff; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; break-after: avoid; }
+  h1 { font-size: 22pt; margin: 0 0 6px; }
+  h2 { font-size: 15pt; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--tealsoft); }
+  h3 { font-size: 12pt; margin: 16px 0 6px; color: var(--teal2); }
+  h4 { font-size: 10.6pt; margin: 12px 0 4px; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; background: #eef2f6; padding: 1px 5px; border-radius: 4px; }
+  pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.3pt; background: var(--navy); color: #d7e6f2; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; break-inside: avoid; line-height: 1.45; }
+  pre .c { color: #7fa3bf; } pre .k { color: #5eead4; } pre .s { color: #fcd34d; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: var(--navy); color: white; text-align: left; padding: 6px 8px; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .part { break-before: page; }
+  .part-title { background: linear-gradient(135deg, #0b1d30, #0f3a4a 60%, #0f766e); color: white; border-radius: 14px; padding: 22px 26px; margin-bottom: 14px; }
+  .part-title h1 { color: white; }
+  .part-title .num { font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; color: #5eead4; font-weight: 700; }
+  .part-title p { color: #c4d5e3; margin: 6px 0 0; }
+  .box { border-radius: 10px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; border: 1px solid; }
+  .idea { background: var(--tealsoft); border-color: #9fdcd5; }
+  .warn { background: var(--ambersoft); border-color: #f6c56f; }
+  .danger { background: var(--redsoft); border-color: #f5a3a3; }
+  .info { background: var(--bluesoft); border-color: #b9ccfb; }
+  .exam { background: var(--purplesoft); border-color: #cdb8fb; }
+  .box > strong:first-child { display: block; margin-bottom: 3px; }
+  .fig { margin: 10px 0 14px; text-align: center; break-inside: avoid; }
+  .fig img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 10px rgba(15,27,45,.08); }
+  .fig.small img { max-width: 62%; } .fig.mid img { max-width: 80%; } .fig.tiny img { max-width: 42%; }
+  .cap { font-size: 8.6pt; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .two .fig img { max-width: 100%; }
+  /* Diagrams */
+  .diagram { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 10px 0 14px; background: #fbfdfe; break-inside: avoid; }
+  .flow { display: flex; align-items: stretch; justify-content: center; gap: 6px; flex-wrap: nowrap; }
+  .node { border: 2px solid var(--teal); border-radius: 9px; padding: 7px 9px; text-align: center; background: white; font-size: 8.8pt; min-width: 82px; }
+  .node b { display: block; color: var(--navy); font-size: 9.4pt; }
+  .node small { color: var(--ink2); font-size: 7.8pt; }
+  .node.blue { border-color: var(--blue); } .node.green { border-color: var(--green); } .node.purple { border-color: var(--purple); } .node.red { border-color: var(--red); } .node.gray { border-color: #94a3b8; } .node.amber { border-color: var(--amber); }
+  .arrow { display: flex; align-items: center; color: var(--teal); font-weight: 800; font-size: 14pt; flex-direction: column; justify-content: center; }
+  .arrow small { font-size: 7pt; color: var(--ink2); font-weight: 600; max-width: 80px; text-align: center; line-height: 1.2; }
+  .chain { display: flex; gap: 0; align-items: center; justify-content: center; }
+  .block { border: 2px solid var(--navy); border-radius: 8px; width: 150px; font-size: 8pt; background: white; }
+  .block .bh { background: var(--navy); color: white; padding: 3px 7px; font-weight: 700; font-size: 8.5pt; }
+  .block div { padding: 2px 7px; }
+  .block .prev { color: var(--teal2); font-family: Menlo, monospace; font-size: 7.4pt; }
+  .block .hash { color: var(--red); font-family: Menlo, monospace; font-size: 7.4pt; }
+  .link { width: 26px; height: 2px; background: var(--teal); position: relative; }
+  .layers { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .layer { width: 86%; border-radius: 10px; padding: 9px 14px; color: white; display: flex; justify-content: space-between; align-items: center; }
+  .layer b { font-size: 10.5pt; } .layer span { font-size: 8.4pt; opacity: .9; }
+  .l1 { background: #2563eb; } .l2 { background: #0f9488; } .l3 { background: #0b1d30; }
+  .down { color: var(--muted); font-size: 8pt; text-align: center; }
+  .tree { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: Menlo, monospace; font-size: 7.8pt; }
+  .tree .row { display: flex; gap: 10px; justify-content: center; }
+  .tree .n { padding: 3px 7px; border-radius: 5px; background: var(--tealsoft); color: var(--teal2); border: 1px solid #9fdcd5; }
+  .tree .root { background: var(--teal); color: white; font-weight: 700; border-color: var(--teal); }
+  .tree .leaf { background: #eef2f6; color: var(--ink2); border-color: #cfd8e3; }
+  .tree .hl { background: #fde68a; border-color: #d97706; color: #78350f; font-weight: 700; }
+  .tree .path { outline: 2px solid var(--purple); }
+  .states { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .st { border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 8.8pt; border: 2px solid; }
+  .st.p { border-color: var(--amber); color: var(--amber); background: var(--ambersoft); }
+  .st.a { border-color: var(--green); color: var(--green); background: var(--greensoft); }
+  .st.r { border-color: var(--red); color: var(--red); background: var(--redsoft); }
+  .st.c { border-color: #94a3b8; color: #475569; background: #eef2f6; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 8pt; font-weight: 700; }
+  .b-ok { background: var(--greensoft); color: var(--green); } .b-warn { background: var(--ambersoft); color: var(--amber); } .b-bad { background: var(--redsoft); color: var(--red); }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--red); font-weight: 700; }
+  /* Cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #0b1d30 0%, #0f3a4a 55%, #0f766e 100%); color: white; border-radius: 18px; padding: 40px 38px; position: relative; overflow: hidden; }
+  .cover::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px; }
+  .cover > * { position: relative; z-index: 1; }
+  .cover h1 { color: white; font-size: 34pt; line-height: 1.1; margin: 14px 0; }
+  .cover .tag { color: #5eead4; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 10pt; }
+  .cover p { color: #c4d5e3; font-size: 12pt; max-width: 520px; }
+  .logo { width: 62px; height: 62px; border-radius: 16px; background: linear-gradient(135deg,#14b8a6,#0e7490); display: grid; place-items: center; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cover-grid div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px; font-size: 9pt; color: #cfe1ee; }
+  .cover-grid b { display: block; color: white; font-size: 10.5pt; margin-bottom: 2px; }
+  .toc { columns: 2; column-gap: 26px; font-size: 10pt; }
+  .toc div { break-inside: avoid; margin-bottom: 9px; }
+  .toc b { color: var(--teal2); display: block; margin-bottom: 2px; }
+  .toc span { display: block; color: var(--ink2); padding-left: 10px; font-size: 9.2pt; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 32px; margin: 8px 0; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: white; font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+  .kpi div { border: 1px solid var(--line); border-radius: 9px; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 14pt; color: var(--teal2); }
+  .kpi span { font-size: 8pt; color: var(--ink2); }
+  .nobreak { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ COVER ═══════════════════════════ -->
+<section class="cover">
+  <div>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/></svg></div>
+    <div class="tag" style="margin-top:26px">Selected Topics · Blockchain Project</div>
+    <h1>PharmaChain<br/>The Complete Guide</h1>
+    <p>Blockchain and smart-contract theory from zero, how it applies to fighting counterfeit medicines, the full workflow, and a feature-by-feature manual of the platform.</p>
+  </div>
+  <div class="cover-grid">
+    <div><b>Part I</b>Blockchain &amp; smart-contract theory</div>
+    <div><b>Part II</b>Application to pharmaceuticals</div>
+    <div><b>Part III</b>The end-to-end workflow</div>
+    <div><b>Part IV</b>Using the platform, feature by feature</div>
+  </div>
+  <div style="font-size:9pt;color:#9fb6c9">Project: Pharmaceutical Anti-Counterfeit Verification · Stack: Solidity 0.8.24 · OpenZeppelin 5 · Hardhat · React + TypeScript · ethers v6</div>
+</section>
+
+<!-- ═══════════════════════════ TOC ═══════════════════════════ -->
+<section class="part">
+  <h1>Contents</h1>
+  <p class="muted" style="color:var(--ink2)">If you only have 15 minutes, read <b>0. The project in one page</b>, <b>Part III</b> and the <b>demo script</b> in Part IV.</p>
+  <div class="toc" style="margin-top:14px">
+    <div><b>0. The project in one page</b></div>
+    <div><b>Part I: Blockchain theory</b>
+      <span>1. The problem: trusting a central database</span>
+      <span>2. Hash functions, the building block</span>
+      <span>3. Blocks and the chain</span>
+      <span>4. Keys, signatures, wallets and addresses</span>
+      <span>5. Decentralisation and consensus</span>
+      <span>6. Ethereum: accounts, transactions, gas</span>
+      <span>7. Smart contracts</span>
+      <span>8. Solidity essentials (with our code)</span>
+      <span>9. Events and logs</span>
+      <span>10. Merkle trees and proofs</span>
+      <span>11. Access control and roles</span>
+      <span>12. What a blockchain can't do</span>
+    </div>
+    <div><b>Part II: Application to pharma</b>
+      <span>13. Batches, lots, serials, GTIN, recalls</span>
+      <span>14. Why blockchain for this problem</span>
+      <span>15. System architecture</span>
+      <span>16. Who can do what (roles)</span>
+      <span>17. The data model</span>
+      <span>18. The six key mechanisms</span>
+      <span>19. On-chain vs off-chain data</span>
+      <span>20. What's inside a QR code</span>
+      <span>21. Contract function reference</span>
+    </div>
+    <div><b>Part III: The workflow</b>
+      <span>22. Life of a medicine box</span>
+      <span>23. Sequence of transactions</span>
+      <span>24. Exceptions: rejection, recall, clone</span>
+      <span>25. The demo data story</span>
+    </div>
+    <div><b>Part IV: Using the platform</b>
+      <span>26. Installing and starting</span>
+      <span>27. Accounts and roles in the UI</span>
+      <span>28–35. Every page and feature, with screenshots</span>
+      <span>36. Scanning with a phone</span>
+      <span>37. 5-minute demo script</span>
+      <span>38. Tests and quality</span>
+      <span>39. Limitations and future work</span>
+      <span>40. Likely exam questions, with answers</span>
+      <span>41. Glossary</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ONE PAGE ═══════════════════════════ -->
+<section class="part">
+  <h1>0. The project in one page</h1>
+  <div class="box danger"><strong>The problem</strong>Fake medicines are a real public-health danger: pills with no active ingredient, the wrong dose, or something toxic. The WHO estimates that about <b>1 in 10</b> medical products in low- and middle-income countries is substandard or falsified. A patient holding a box cannot tell whether it is genuine, and often neither can a pharmacist receiving a delivery.</div>
+  <div class="box idea"><strong>The idea</strong>Create a <b>public register of genuine medicine batches</b> that nobody controls alone and nobody can secretly edit: a <b>blockchain</b>. The rules of the register (who may add a batch, how goods change hands, how a recall works) are written as a program that lives on the blockchain: a <b>smart contract</b>.</div>
+  <h3>The journey of a medicine, and what PharmaChain records at each step</h3>
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>Factory</b><small>registers the batch<br/>+ fingerprint of all serials</small></div>
+      <div class="arrow">→<small>ships</small></div>
+      <div class="node blue"><b>Distributor</b><small>confirms receipt<br/>(2 signatures)</small></div>
+      <div class="arrow">→<small>ships</small></div>
+      <div class="node green"><b>Pharmacy</b><small>checks at reception,<br/>sells box by box</small></div>
+      <div class="arrow">→<small>sells</small></div>
+      <div class="node purple"><b>Patient</b><small>scans QR:<br/>genuine? recalled? copy?</small></div>
+    </div>
+    <div style="text-align:center;margin-top:10px"><span class="node red" style="display:inline-block"><b>Regulator</b><small>licenses participants · can recall any batch at any time</small></span></div>
+  </div>
+  <h3>What the platform answers when anyone scans a box</h3>
+  <table>
+    <tr><th>Result</th><th>Meaning</th></tr>
+    <tr><td><span class="badge b-ok">Authentic</span></td><td>Registered by a licensed manufacturer, not recalled, not expired, and the serial really belongs to the batch.</td></tr>
+    <tr><td><span class="badge b-bad">Not registered</span></td><td>No licensed manufacturer ever registered this batch, so it is very likely counterfeit.</td></tr>
+    <tr><td><span class="badge b-bad">Serial not in batch</span></td><td>The batch is real but this serial was never issued: the packaging was copied.</td></tr>
+    <tr><td><span class="badge b-bad">Recalled</span></td><td>The manufacturer or regulator withdrew the batch. The reason is shown. Do not use it.</td></tr>
+    <tr><td><span class="badge b-bad">Expired</span></td><td>Past its expiry date.</td></tr>
+    <tr><td><span class="badge b-warn">Already dispensed</span></td><td>This exact box was already sold. If someone else is selling it to you now, it is a <b>clone</b> (a copied QR code).</td></tr>
+  </table>
+  <h3>Why a blockchain and not a normal database?</h3>
+  <p>With a normal database, one organisation controls the data. If it is hacked, or one employee is bribed, fake batches can be inserted or real ones erased, and <b>nobody outside can detect it</b>. On a blockchain, many parties hold identical copies, every change is signed by its author and chained to all previous changes, and the rules are enforced by code that nobody can bypass. Cheating becomes either impossible or visible.</p>
+  <h3>The project in numbers</h3>
+  <div class="kpi">
+    <div><b>1</b><span>smart contract (~620 lines of Solidity)</span></div>
+    <div><b>5</b><span>roles: admin, regulator, manufacturer, distributor, pharmacy</span></div>
+    <div><b>32</b><span>automated tests, ~96% code coverage</span></div>
+    <div><b>8</b><span>web pages: overview, verify, explorer, register, stock, dispense, regulator, labels</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PART I ═══════════════════════════ -->
+<section class="part">
+  <div class="part-title"><div class="num">Part I</div><h1>Blockchain &amp; smart-contract theory</h1><p>Everything you need, from zero, in the order the ideas build on each other.</p></div>
+
+  <h2>1. The problem: trusting a central database</h2>
+  <p>Most information systems store data in a <b>central database</b> run by one organisation. Everyone else has to <i>trust</i> that organisation: that it doesn't make mistakes, doesn't get hacked, and doesn't manipulate records. This works well when everyone trusts the operator. It fails when:</p>
+  <ul>
+    <li><b>Many parties with different interests</b> share the same data (manufacturers, distributors, pharmacies, regulators, patients).</li>
+    <li>The data is <b>valuable to falsify</b>: a counterfeiter would pay a lot to have a fake batch accepted as genuine.</li>
+    <li>There is a <b>single point of failure</b>: one server, one admin password, one insider.</li>
+  </ul>
+  <p>A blockchain replaces "trust the operator" with "trust the mathematics and the majority of independent copies".</p>
+  <div class="box info"><strong>Definition</strong>A <b>blockchain</b> is a shared, append-only ledger (record book), replicated across many computers (<b>nodes</b>). New entries are grouped into <b>blocks</b>, each block is cryptographically linked to the previous one, and the nodes follow a <b>consensus</b> protocol to agree on which blocks are valid. Old entries cannot be changed without detection.</div>
+
+  <h2>2. Hash functions, the building block</h2>
+  <p>A <b>cryptographic hash function</b> takes any input (a word, a file, a whole block) and produces a fixed-size "fingerprint". Ethereum uses <b>Keccak-256</b>, which always outputs 256 bits (shown as 64 hexadecimal characters).</p>
+  <pre><span class="s">"Paracetamol 500 mg, lot PCM-26A014, 240 boxes"</span>
+  → 0x783ca066c109c0b44d9cd8f49c9b0f2fffc509f2ce9eb8251a6ccde5796004b3
+<span class="s">"Paracetamol 500 mg, lot PCM-26A014, 241 boxes"</span>   <span class="c">← one character changed</span>
+  → 0xcf8b7bf5630aa94566f0c3a0772fa885bc279e60e9fb05a6a414d44d5f6fa661</pre>
+  <table>
+    <tr><th>Property</th><th>Meaning</th><th>Why it matters for us</th></tr>
+    <tr><td>Deterministic</td><td>Same input → always the same hash</td><td>Anyone can recompute and compare</td></tr>
+    <tr><td>Avalanche effect</td><td>A tiny change → a completely different hash (see above)</td><td>Any tampering is obvious</td></tr>
+    <tr><td>One-way (pre-image resistant)</td><td>You can't recover the input from the hash</td><td>We can publish the hash of a document or serial without revealing it</td></tr>
+    <tr><td>Collision resistant</td><td>Practically impossible to find two inputs with the same hash</td><td>A forged document can't have the genuine document's fingerprint</td></tr>
+  </table>
+  <p><b>In PharmaChain</b>, hashes are used for: the batch ID, the Certificate of Analysis fingerprint, the Merkle tree of serials, the dispensed-serial record, and the role identifiers (e.g. <code>keccak256("PHARMACY_ROLE")</code>).</p>
+
+  <h2>3. Blocks and the chain</h2>
+  <p>Transactions are collected into <b>blocks</b>. Each block contains its transactions plus a header that includes the <b>hash of the previous block</b>. That is what makes it a <i>chain</i>.</p>
+  <div class="diagram">
+    <div class="chain">
+      <div class="block"><div class="bh">Block #40</div><div class="prev">prev: 0x9a1f…</div><div>tx: accept shipment #10</div><div class="hash">hash: 0x3c07…</div></div>
+      <div class="link"></div>
+      <div class="block"><div class="bh">Block #41</div><div class="prev">prev: 0x3c07…</div><div>tx: dispense box PCM-…</div><div class="hash">hash: 0x8e52…</div></div>
+      <div class="link"></div>
+      <div class="block"><div class="bh">Block #42</div><div class="prev">prev: 0x8e52…</div><div>tx: recall AMX-26B007</div><div class="hash">hash: 0xb4d1…</div></div>
+    </div>
+    <div class="cap" style="text-align:center">Each block stores the previous block's hash. Changing block #40 changes its hash, which breaks the "prev" link in #41, which changes #41's hash, and so on.</div>
+  </div>
+  <div class="box idea"><strong>Tamper evidence: the key idea</strong>To secretly change an old record, an attacker would have to recompute every following block <i>and</i> convince the majority of the network to accept the rewritten history. Every honest node immediately sees that its copy differs. That is why we say the ledger is <b>immutable</b>, or more precisely <b>tamper-evident</b>.</div>
+  <p>In the PharmaChain interface, the bottom-left corner shows "localhost · block #N" increasing live. Every action you perform creates a new transaction in a new block.</p>
+
+  <h2>4. Keys, signatures, wallets and addresses</h2>
+  <p>Blockchains use <b>public-key cryptography</b> (Ethereum uses the elliptic curve <i>secp256k1</i>):</p>
+  <ul>
+    <li><b>Private key:</b> a secret 256-bit number. Whoever has it controls the account. Never share it.</li>
+    <li><b>Public key:</b> derived from the private key. Safe to share.</li>
+    <li><b>Address:</b> the last 20 bytes of the hash of the public key, e.g. <code>0x976E…0aa9</code> (Pharmacie Al Amal in the demo). This is the account's public identity.</li>
+    <li><b>Digital signature:</b> every transaction is signed with the private key. Anyone can verify, with the public key, that the owner really authorised it and that it wasn't modified.</li>
+    <li><b>Wallet:</b> software that stores private keys and signs transactions (e.g. MetaMask). In the demo, built-in demo accounts play this role.</li>
+  </ul>
+  <p><b>In PharmaChain</b>, the smart contract sees who signed each transaction (<code>msg.sender</code>). That's how it knows "this is Atlas Pharma Labs registering a batch" or "this is the pharmacy confirming receipt". Nobody can act in someone else's name without their private key.</p>
+
+  <h2>5. Decentralisation and consensus</h2>
+  <p>Since many nodes keep copies, they must agree on the next block. That agreement process is <b>consensus</b>:</p>
+  <table>
+    <tr><th>Mechanism</th><th>How a block producer is chosen</th><th>Used by</th></tr>
+    <tr><td>Proof of Work (PoW)</td><td>Nodes compete to solve a costly hashing puzzle. Cheating requires &gt;50% of the computing power.</td><td>Bitcoin</td></tr>
+    <tr><td>Proof of Stake (PoS)</td><td>Validators lock ("stake") cryptocurrency and are chosen to propose blocks. Misbehaviour destroys their stake.</td><td>Ethereum (since 2022)</td></tr>
+    <tr><td>Permissioned (e.g. PBFT, Raft)</td><td>A known set of organisations vote.</td><td>Hyperledger Fabric, consortium chains</td></tr>
+  </table>
+  <div class="box warn"><strong>Honest note about the demo</strong>During development we run <b>Hardhat Network</b>, a local Ethereum simulator with a single node that mines a block instantly for each transaction. It behaves exactly like Ethereum for the smart contract (same EVM, same rules, same tools), but it is not decentralised. The <i>same contract</i> can be deployed unchanged to a public network such as the Sepolia testnet or Ethereum mainnet, or to a consortium chain run by the health ministry, the manufacturers and the pharmacy associations.</div>
+  <h4>Public vs private (permissioned) blockchains</h4>
+  <p><b>Public:</b> anyone can run a node and read everything (Ethereum). <b>Permissioned:</b> only approved organisations run nodes. A realistic national medicine registry could be a <b>consortium chain</b> whose nodes are run by the regulator, the manufacturers' association, the distributors and the pharmacists' order, so no single party controls it.</p>
+
+  <h2>6. Ethereum: accounts, transactions, gas</h2>
+  <p>Ethereum is a blockchain that can run programs. It is often described as a "world computer": a single shared state machine.</p>
+  <ul>
+    <li><b>Two account types:</b> <i>externally owned accounts</i> (EOA, controlled by a private key: people, companies) and <i>contract accounts</i> (controlled by code: our PharmaChain contract has address <code>0x5FbD…0aa3</code> on the local chain).</li>
+    <li><b>State:</b> the current value of every account's balance and every contract's storage.</li>
+    <li><b>Transaction:</b> a signed message from an EOA that changes the state, e.g. "call <code>acceptShipment(10)</code> on PharmaChain".</li>
+    <li><b>EVM (Ethereum Virtual Machine):</b> the sandboxed computer that executes contract code identically on every node.</li>
+    <li><b>Gas:</b> every operation costs "gas" (an addition is cheap, writing to storage is expensive). The sender pays <i>gas used × gas price</i> in ETH. Gas prevents infinite loops and spam, and pays validators.</li>
+  </ul>
+  <table>
+    <tr><th>Action in PharmaChain</th><th>Gas measured in the demo</th></tr>
+    <tr><td>Register a batch (300 boxes, incl. Merkle root and strings)</td><td>≈ 435,000</td></tr>
+    <tr><td>Create a shipment</td><td>≈ 340,000 – 380,000</td></tr>
+    <tr><td>Accept a shipment</td><td>≈ 215,000</td></tr>
+    <tr><td>Reject a shipment</td><td>≈ 143,000</td></tr>
+    <tr><td>Dispense one box (verifies a Merkle proof)</td><td>≈ 127,000</td></tr>
+    <tr><td>Verify a medicine (read-only call)</td><td><b>0, free</b></td></tr>
+  </table>
+  <div class="box idea"><strong>Reads vs writes: very important</strong><b>Writing</b> (a transaction) changes the state: it must be signed, it costs gas, and it is included in a block. <b>Reading</b> (a "call") just asks a node for the current state: no signature, no gas, instant. That's why <b>patients can verify a medicine without any account or wallet</b>. Verification is a free read.</div>
+
+  <h2>7. Smart contracts</h2>
+  <div class="box info"><strong>Definition</strong>A <b>smart contract</b> is a program deployed on a blockchain. It has its own address and storage, and its functions can be called by transactions. Its code is public and, once deployed, cannot be changed. Every node executes it identically, so its result is trusted by everyone without a middleman.</div>
+  <p>Think of it as a <b>vending machine for rules</b>: you put in a valid request and you get the guaranteed result. An invalid request is rejected (the transaction <b>reverts</b>) and nothing changes. Nobody (not the developer, not the regulator) can make it break its own rules.</p>
+  <table>
+    <tr><th>Property</th><th>Meaning</th><th>Example in PharmaChain</th></tr>
+    <tr><td>Deterministic</td><td>Same input + same state → same result on every node</td><td>All nodes agree whether a serial is valid</td></tr>
+    <tr><td>Autonomous</td><td>Rules enforced by code, not people</td><td>A recalled batch <i>cannot</i> be shipped forward</td></tr>
+    <tr><td>Transparent</td><td>Code and data are public and auditable</td><td>Anyone can read a batch's full history</td></tr>
+    <tr><td>Immutable</td><td>Code can't be changed after deployment</td><td>Nobody can secretly add a "delete batch" function</td></tr>
+    <tr><td>Atomic</td><td>A transaction either fully succeeds or fully reverts</td><td>A shipment never "half moves" stock</td></tr>
+  </table>
+
+  <h2>8. Solidity essentials, explained with our contract</h2>
+  <p>Solidity is the main language for Ethereum contracts. Here are the concepts you'll see in <code>contracts/PharmaChain.sol</code>:</p>
+  <h4>State variables: data stored permanently on-chain</h4>
+  <pre><span class="c">// batch ID → batch record</span>
+<span class="k">mapping</span>(bytes32 => Batch) <span class="k">private</span> _batches;
+<span class="c">// batch ID → holder address → number of boxes held</span>
+<span class="k">mapping</span>(bytes32 => <span class="k">mapping</span>(address => uint256)) <span class="k">public</span> holdings;</pre>
+  <p>A <b>mapping</b> is a key-value table. A <b>struct</b> groups fields (our <code>Batch</code>, <code>Shipment</code>, <code>CustodyEvent</code>…). An <b>enum</b> is a list of named states (<code>Active</code>, <code>Recalled</code>).</p>
+  <h4>Functions, <code>msg.sender</code>, and checks that revert</h4>
+  <pre><span class="k">function</span> acceptShipment(uint256 shipmentId, string calldata note) <span class="k">external</span> {
+    Shipment <span class="k">storage</span> s = _pending(shipmentId);          <span class="c">// must exist and be pending</span>
+    <span class="k">if</span> (msg.sender != s.to) <span class="k">revert</span> NotAuthorized();     <span class="c">// only the recipient may accept</span>
+    s.status = ShipmentStatus.Accepted;
+    _credit(s.batchId, s.to, s.quantity);                <span class="c">// custody moves now</span>
+    <span class="k">emit</span> ShipmentAccepted(shipmentId, s.batchId, s.to); <span class="c">// public log entry</span>
+}</pre>
+  <p><code>msg.sender</code> is the address that signed the transaction. <code>revert</code> aborts everything with a named <b>custom error</b> (e.g. <code>NotAuthorized</code>, <code>BatchIsRecalled</code>), which the website translates into a readable message.</p>
+  <h4>Modifiers: reusable access checks</h4>
+  <pre><span class="k">function</span> registerBatch(BatchInput calldata input) <span class="k">external</span> onlyRole(MANUFACTURER_ROLE) { … }</pre>
+  <p><code>onlyRole(...)</code> (from OpenZeppelin) runs before the function body and reverts if the caller lacks the role.</p>
+  <h4><code>view</code> functions: free reads</h4>
+  <pre><span class="k">function</span> verifySerial(bytes32 batchId, string calldata serial, bytes32[] calldata proof)
+    <span class="k">external view returns</span> (bool inBatch, bool dispensed, address pharmacy, uint64 dispensedAt)</pre>
+  <p><code>view</code> means "reads but never modifies state", so calling it is free and needs no wallet.</p>
+  <h4>Libraries: OpenZeppelin</h4>
+  <p>We reuse audited building blocks instead of writing security-critical code ourselves: <code>AccessControl</code> (roles) and <code>MerkleProof</code> (proof verification).</p>
+
+  <h2>9. Events and logs</h2>
+  <p>Contracts can <code>emit</code> <b>events</b>: structured log entries stored in the transaction receipt. They are cheap, permanent and easy for applications to search. PharmaChain emits one for every state change: <code>BatchRegistered</code>, <code>ShipmentCreated</code>, <code>ShipmentAccepted</code>, <code>ShipmentRejected</code>, <code>ShipmentCancelled</code>, <code>BatchRecalled</code>, <code>SerialDispensed</code>, <code>CounterfeitReported</code>, <code>ParticipantLicensed</code>, <code>ParticipantSuspended</code>. The <b>Live ledger activity</b> feed on the Overview page is built by reading these events directly from the chain.</p>
+  <p>The contract <i>also</i> stores a per-batch history array (<code>getHistory</code>), so a verifier can get the full chain of custody with a single free call, without any indexing server.</p>
+
+  <h2>10. Merkle trees and proofs</h2>
+  <p>Problem: a batch can contain 50,000 boxes, each with a unique serial. Storing 50,000 serials on-chain would cost roughly 50,000 × 22,000 = <b>1.1 billion gas</b>, which is far too expensive.</p>
+  <p>Solution: a <b>Merkle tree</b>. Hash each serial (the leaves), then hash pairs of hashes together, level by level, until one hash remains: the <b>Merkle root</b>. Only the root (32 bytes) is stored on-chain.</p>
+  <div class="diagram">
+    <div class="tree">
+      <div class="row"><span class="n root">ROOT  (stored on-chain)</span></div>
+      <div class="row"><span class="n">H(AB)</span><span class="n path">H(CD) ◀ proof</span></div>
+      <div class="row"><span class="n path">H(A) ◀ proof</span><span class="n">H(B)</span><span class="n">H(C)</span><span class="n">H(D)</span></div>
+      <div class="row"><span class="n leaf">SN-A</span><span class="n leaf hl">SN-B  ← this box</span><span class="n leaf">SN-C</span><span class="n leaf">SN-D</span></div>
+    </div>
+    <div class="cap" style="text-align:center">To prove SN-B is in the batch, you only need the purple hashes: H(A) and H(CD). Recompute H(B) → H(AB) → ROOT and compare with the on-chain root.</div>
+  </div>
+  <ul>
+    <li>A <b>Merkle proof</b> is the list of "sibling" hashes along the path from a leaf to the root. Its length is log<sub>2</sub>(n): <b>16 hashes for 50,000 serials</b>, 8 for 240.</li>
+    <li>The contract recomputes the path (<code>MerkleProof.verifyCalldata</code>). If it reaches the stored root, the serial is genuinely part of the batch. A forged serial can't produce a valid proof (that would require breaking the hash function).</li>
+    <li>The proof is printed <b>inside each box's QR code</b>, so any phone can verify a box without the full serial list.</li>
+  </ul>
+
+  <h2>11. Access control and roles</h2>
+  <p>Not everyone may do everything. OpenZeppelin's <code>AccessControl</code> assigns <b>roles</b> (identified by a hash, e.g. <code>keccak256("MANUFACTURER_ROLE")</code>) to addresses. Each role has an <b>admin role</b> that can grant and revoke it. PharmaChain builds a licensing hierarchy:</p>
+  <div class="diagram"><div class="flow">
+    <div class="node gray"><b>Admin</b><small>deployer</small></div><div class="arrow">→<small>appoints</small></div>
+    <div class="node purple"><b>Regulator</b><small>health authority</small></div><div class="arrow">→<small>licenses</small></div>
+    <div class="node"><b>Manufacturer</b></div><div class="node blue"><b>Distributor</b></div><div class="node green"><b>Pharmacy</b></div>
+  </div></div>
+
+  <h2>12. What a blockchain can't do (limits to know)</h2>
+  <table>
+    <tr><th>Limit</th><th>Explanation</th><th>How PharmaChain handles it</th></tr>
+    <tr><td><b>The "oracle problem"</b> (garbage in, garbage out)</td><td>The chain proves data wasn't <i>changed</i>, not that it was <i>true</i> when entered, and it can't see the physical world.</td><td>Only licensed parties can write. Every entry is signed, so lying leaves a permanent trace. Each serial can be dispensed once, so copied QR codes are caught.</td></tr>
+    <tr><td>Privacy</td><td>Public chain data is visible to everyone.</td><td>Only what should be public goes on-chain. Documents are stored as hashes. Serials are stored as hashes when dispensed.</td></tr>
+    <tr><td>Cost and speed</td><td>Writes cost gas. Public chains handle limited transactions per second.</td><td>Merkle roots instead of per-serial storage. Reads are free. A consortium or layer-2 chain would be used in production.</td></tr>
+    <tr><td>Key management</td><td>Lose your private key and you lose your account. A stolen key lets the thief act as you.</td><td>The regulator can suspend a compromised participant and license a new address.</td></tr>
+    <tr><td>Immutable code</td><td>Bugs can't be patched in place.</td><td>32 tests, audited OpenZeppelin libraries. A new version would be deployed for upgrades.</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════════════════════ PART II ═══════════════════════════ -->
+<section class="part">
+  <div class="part-title"><div class="num">Part II</div><h1>Application to pharmaceuticals</h1><p>How the theory becomes a concrete anti-counterfeit system.</p></div>
+
+  <h2>13. Domain vocabulary: batches, lots, serials, GTIN, recalls</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Example in the demo</th></tr>
+    <tr><td><b>Batch / lot</b></td><td>A quantity of a medicine produced in <i>one</i> manufacturing run, under the same conditions and from the same raw materials. All boxes share one batch number, manufacturing date and expiry date.</td><td>240 boxes of paracetamol, lot <code>PCM-26A014</code></td></tr>
+    <tr><td><b>Batch number</b></td><td>The code printed on the box identifying the run. Formats vary by manufacturer.</td><td><code>PCM</code>=paracetamol, <code>26</code>=2026, <code>A</code>=line, <code>014</code>=14th run (invented)</td></tr>
+    <tr><td><b>Serial number</b></td><td>A unique ID for one individual box. Real systems (e.g. the EU Falsified Medicines Directive) require <i>random</i>, non-guessable serials.</td><td><code>PCM-MZPP7KPHFS</code></td></tr>
+    <tr><td><b>GTIN</b></td><td>Global Trade Item Number: the barcode product code (GS1). It identifies the product, not the box.</td><td><code>06118000100015</code> (611 = Morocco prefix, invented)</td></tr>
+    <tr><td><b>Certificate of Analysis (CoA)</b></td><td>Quality-control report proving the batch passed its tests before release.</td><td><code>frontend/public/coa/PCM-26A014.txt</code></td></tr>
+    <tr><td><b>Recall</b></td><td>Withdrawal of a faulty batch from the market. Done at <b>batch</b> level: "recall lot X", not every box ever made.</td><td>Amoxicillin <code>AMX-26B007</code> (failed dissolution test)</td></tr>
+    <tr><td><b>Chain of custody</b></td><td>The documented sequence of who held the goods, when, and under what conditions.</td><td>Factory → MedLogistics → Pharmacie Al Amal</td></tr>
+    <tr><td><b>Dispense</b></td><td>The pharmacy hands one box to a patient.</td><td>Each serial can be dispensed once</td></tr>
+  </table>
+  <div class="box warn"><strong>All demo data is synthetic</strong>Company names, batch numbers, GTINs, serials, certificates and events are invented by <code>scripts/seed.js</code>. Medicine names are generic drug names and cities are real places, used only as labels.</div>
+
+  <h2>14. Why blockchain for this problem</h2>
+  <table>
+    <tr><th>Threat</th><th>With a central database</th><th>With PharmaChain</th></tr>
+    <tr><td>Insert a fake batch</td><td>An insider or hacker adds a row; nobody notices.</td><td>Only licensed manufacturer addresses can register; each registration is signed and public.</td></tr>
+    <tr><td>Erase a genuine batch or a recall</td><td>Delete the row; history is lost.</td><td>Impossible. No delete function exists and history is append-only.</td></tr>
+    <tr><td>Fake a delivery</td><td>One party writes "delivered".</td><td>Custody moves only when the <b>receiver signs</b>.</td></tr>
+    <tr><td>Hide a recall</td><td>Depends on the operator's communication.</td><td>Visible instantly to everyone; can't be undone.</td></tr>
+    <tr><td>Copy a genuine box's QR</td><td>Hard to detect.</td><td>Each serial is dispensable once; a second sale is flagged as a clone.</td></tr>
+    <tr><td>Forge a quality certificate</td><td>Swap the PDF on the server.</td><td>Its hash is on-chain; any modified file no longer matches.</td></tr>
+    <tr><td>Operator outage or bribery</td><td>Single point of failure.</td><td>Many copies; no single operator.</td></tr>
+  </table>
+  <div class="box exam"><strong>One-sentence answer for the jury</strong>"Evidence of authenticity is only useful if every party, including competitors and regulators, accepts that the records weren't edited. A shared tamper-evident ledger with rules enforced by a smart contract removes the need to trust any single operator."</div>
+
+  <h2>15. System architecture</h2>
+  <div class="diagram">
+    <div class="layers">
+      <div class="layer l1"><b>Web application</b><span>React + TypeScript (frontend/) · what people click on · verify, register, ship, dispense…</span></div>
+      <div class="down">▲ free reads (eth_call) &nbsp;·&nbsp; ▼ signed transactions (MetaMask or demo accounts) &nbsp;·&nbsp; via ethers.js</div>
+      <div class="layer l2"><b>Smart contract</b><span>contracts/PharmaChain.sol · rules: roles, batches, custody, recalls, dispensing</span></div>
+      <div class="down">▼ stores state and events on</div>
+      <div class="layer l3"><b>Blockchain</b><span>Hardhat local Ethereum (dev) · Sepolia / consortium chain (production)</span></div>
+    </div>
+  </div>
+  <table>
+    <tr><th>Component</th><th>Technology</th><th>Role</th></tr>
+    <tr><td>Smart contract</td><td>Solidity 0.8.24, OpenZeppelin 5 (AccessControl, MerkleProof)</td><td>All business rules and on-chain data</td></tr>
+    <tr><td>Development chain</td><td>Hardhat Network (local EVM, chain ID 31337)</td><td>Runs the contract on your laptop</td></tr>
+    <tr><td>Tests</td><td>Hardhat + Mocha/Chai (32 tests)</td><td>Proves the rules work</td></tr>
+    <tr><td>Scripts</td><td><code>deploy.js</code>, <code>seed.js</code></td><td>Deploy the contract; create demo data</td></tr>
+    <tr><td>Frontend</td><td>React 18, TypeScript, Vite, ethers v6, react-router</td><td>User interface</td></tr>
+    <tr><td>Merkle trees</td><td>@openzeppelin/merkle-tree</td><td>Builds trees and proofs off-chain</td></tr>
+    <tr><td>QR codes</td><td>qrcode.react (generate), html5-qrcode (scan)</td><td>Labels and scanning</td></tr>
+    <tr><td>Wallet</td><td>MetaMask (optional) or built-in demo accounts</td><td>Signing transactions</td></tr>
+  </table>
+
+  <h2>16. Who can do what: the permission matrix</h2>
+  <table>
+    <tr><th>Action</th><th>Admin</th><th>Regulator</th><th>Manufacturer</th><th>Distributor</th><th>Pharmacy</th><th>Public</th></tr>
+    <tr><td>Appoint a regulator</td><td class="yes">✔</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td></tr>
+    <tr><td>License or suspend operators</td><td class="no">✘</td><td class="yes">✔</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td></tr>
+    <tr><td>Register a batch</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td></tr>
+    <tr><td>Recall a batch</td><td class="no">✘</td><td class="yes">✔ any</td><td class="yes">✔ own</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td></tr>
+    <tr><td>Ship stock</td><td class="no">✘</td><td class="no">✘</td><td>→ distributors</td><td>→ distributors, pharmacies</td><td>→ distributors (returns)</td><td class="no">✘</td></tr>
+    <tr><td>Return stock to its manufacturer</td><td colspan="2">–</td><td colspan="3">✔ always, even after a recall</td><td class="no">✘</td></tr>
+    <tr><td>Accept or reject a delivery</td><td colspan="2">–</td><td colspan="3">✔ only the named recipient</td><td class="no">✘</td></tr>
+    <tr><td>Dispense a box</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="no">✘</td></tr>
+    <tr><td>Report a suspicious product</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔ (needs any wallet)</td></tr>
+    <tr><td>Verify / read everything</td><td colspan="6" class="yes">✔ everyone, free, no wallet needed</td></tr>
+  </table>
+
+  <h2>17. The data model (what the contract stores)</h2>
+  <table>
+    <tr><th>Structure</th><th>Main fields</th><th>Purpose</th></tr>
+    <tr><td><code>Participant</code></td><td>name, location, role, active, licensedAt</td><td>Public profile of a licensed organisation</td></tr>
+    <tr><td><code>Batch</code></td><td>id, productName, gtin, batchNumber, manufacturer, manufacturedAt, expiresAt, quantity, dispensedCount, <b>serialsRoot</b>, <b>docHash</b>, metadataURI, status, recallReason, recalledBy, recalledAt, reportCount</td><td>The official batch record</td></tr>
+    <tr><td><code>holdings[batch][address]</code></td><td>number of boxes</td><td>Who currently holds how many boxes</td></tr>
+    <tr><td><code>Shipment</code></td><td>id, batchId, from, to, quantity, status (Pending / Accepted / Rejected / Cancelled), createdAt, resolvedAt, note</td><td>A two-step custody transfer</td></tr>
+    <tr><td><code>CustodyEvent</code></td><td>kind, actor, counterparty, quantity, timestamp, shipmentId, note</td><td>The batch's history timeline</td></tr>
+    <tr><td><code>Dispensation</code></td><td>pharmacy, timestamp (keyed by keccak256(serial))</td><td>"This serial was sold": clone detection</td></tr>
+    <tr><td><code>Report</code></td><td>batchId, reporter, timestamp, note</td><td>Public counterfeit / quality reports</td></tr>
+  </table>
+  <p><b>Batch ID</b> = <code>keccak256(manufacturer address, GTIN, batch number)</code>. Two manufacturers can't collide, and nobody can "squat" another company's lot number, because the manufacturer's address is part of the ID.</p>
+
+  <h2>18. The six key mechanisms</h2>
+  <h3>① Batch registration with a Merkle-committed serial list</h3>
+  <p>The manufacturer's browser generates random serials, builds the Merkle tree and sends only the root to <code>registerBatch</code>. The contract checks the role, that the fields aren't empty, that expiry is in the future and after manufacture, that quantity is above 0 and that the batch is not a duplicate. It then stores the batch, credits the manufacturer with all the boxes, and logs a <i>Registered</i> event.</p>
+
+  <h3>② Two-step custody handover (escrow)</h3>
+  <div class="diagram">
+    <div class="states">
+      <span class="st p">PENDING (boxes in escrow)</span><span class="arrow">→</span>
+      <span class="st a">ACCEPTED: receiver signed, custody moved</span>
+    </div>
+    <div class="states" style="margin-top:8px">
+      <span style="font-size:8.5pt;color:var(--ink2)">or</span>
+      <span class="st r">REJECTED: receiver refused (reason required), boxes go back</span>
+      <span style="font-size:8.5pt;color:var(--ink2)">or</span>
+      <span class="st c">CANCELLED: sender withdrew, boxes go back</span>
+    </div>
+  </div>
+  <p>When the sender calls <code>createShipment</code>, the boxes leave the sender's balance immediately, so the same boxes can't be sent twice. They join the receiver's balance only when the receiver calls <code>acceptShipment</code>. At any moment, every box is in exactly one place. That is <b>multi-party confirmation</b>: neither side alone can claim a delivery happened. The contract also enforces <b>routes</b>: manufacturer → distributor; distributor → distributor or pharmacy; pharmacy → distributor; anyone → the batch's manufacturer (returns).</p>
+
+  <h3>③ Recall</h3>
+  <p><code>recallBatch(batchId, reason)</code>: allowed for the batch's manufacturer or any regulator; reason required; <b>irreversible</b>. Effects: status becomes <i>Recalled</i> everywhere; forward shipping and dispensing revert with <code>BatchIsRecalled</code>; holders can still ship the stock <b>back to the manufacturer</b> (reverse logistics).</p>
+
+  <h3>④ Dispensing and clone detection</h3>
+  <p><code>dispense(batchId, serial, proof)</code> (pharmacies only) checks, in order:</p>
+  <ol>
+    <li>the batch exists, is not recalled and not expired;</li>
+    <li>the Merkle proof is valid, so the serial was genuinely issued;</li>
+    <li>the serial was <b>never dispensed before</b>;</li>
+    <li>this pharmacy actually holds stock of the batch.</li>
+  </ol>
+  <p>Then it records <code>keccak256(serial) → (pharmacy, time)</code> and removes one box from the pharmacy's stock. A counterfeiter who copies a real box's QR code onto 1,000 fake boxes gets caught: the first real sale "uses up" the serial, and every later scan shows <b>already dispensed / clone</b>.</p>
+
+  <h3>⑤ Certificate of Analysis integrity</h3>
+  <p>The manufacturer's browser computes <code>keccak256(file bytes)</code>. Only this fingerprint (<code>docHash</code>) goes on-chain; the file itself stays off-chain. A verifier uploads any copy: if its hash matches, the document is the original. If one character changed, it doesn't match.</p>
+
+  <h3>⑥ Public reporting and licensing</h3>
+  <p>Anyone can call <code>reportSuspicious(batchId, note)</code>, even for a batch ID that doesn't exist (a fake QR). Reports are permanent and appear in the regulator console. Regulators license, suspend and reinstate participants; a suspended participant can no longer act, but its history remains.</p>
+
+  <h2>19. On-chain vs off-chain data</h2>
+  <table>
+    <tr><th>Stored on the blockchain (in the contract)</th><th>Stored off-chain</th></tr>
+    <tr><td>Participants and roles · batch records · Merkle root of serials · CoA hash · stock per holder · all shipments · full custody history · recalls · dispensed serial hashes · reports · events</td>
+        <td><b>Full serial lists and Merkle trees</b> (manufacturer's system; in the demo: <code>seed-serials.json</code> + browser localStorage) · <b>CoA files</b> (demo: <code>frontend/public/coa/</code>; production: IPFS or the manufacturer's site) · <b>QR labels</b> (printed on boxes)</td></tr>
+  </table>
+  <p>There is <b>no traditional database</b>: the blockchain <i>is</i> the database. Adding a central database would reintroduce the single point of trust the project removes. Note that the local Hardhat chain lives in memory: stopping <code>npm run demo</code> erases it, and the next start re-seeds the same story with new random serials.</p>
+
+  <h2>20. What's inside a QR code</h2>
+  <pre>http://192.168.1.16:5173/#/verify
+  ?b=0x27633e30…805181          <span class="c">← batch ID</span>
+  &amp;s=PCM-PEZTJDDQXX             <span class="c">← this box's serial</span>
+  &amp;p=urfgQAi-8MM9KOTvhMcR…       <span class="c">← Merkle proof (8 hashes, base64url-packed)</span></pre>
+  <p>Scanning opens the public verify page, which calls <code>getBatch</code>, <code>getHistory</code> and <code>verifySerial</code>: three free reads. Because the proof travels inside the QR, verification works on any phone, without the manufacturer's serial list. The address is the laptop's Wi-Fi IP so phones on the same network can open it.</p>
+
+  <h2>21. Smart-contract function reference</h2>
+  <table>
+    <tr><th>Function</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>licenseParticipant(addr, role, name, location)</code></td><td>Admin (regulators) / Regulator (others)</td><td>Grants a role and records the public profile</td></tr>
+    <tr><td><code>suspendParticipant(addr)</code></td><td>Same as above</td><td>Revokes the role; history is kept</td></tr>
+    <tr><td><code>registerBatch(input)</code></td><td>Manufacturer</td><td>Creates a batch and credits all boxes to the manufacturer</td></tr>
+    <tr><td><code>recallBatch(id, reason)</code></td><td>Its manufacturer or a regulator</td><td>Irreversible public recall</td></tr>
+    <tr><td><code>createShipment(id, to, qty, note)</code></td><td>Current holder</td><td>Moves boxes into escrow toward the recipient</td></tr>
+    <tr><td><code>acceptShipment(sid, note)</code></td><td>Recipient</td><td>Confirms receipt; custody moves</td></tr>
+    <tr><td><code>rejectShipment(sid, reason)</code></td><td>Recipient</td><td>Refuses; boxes return to the sender</td></tr>
+    <tr><td><code>cancelShipment(sid)</code></td><td>Sender</td><td>Withdraws a pending shipment</td></tr>
+    <tr><td><code>dispense(id, serial, proof)</code></td><td>Pharmacy</td><td>Sells one box; serial can never be sold again</td></tr>
+    <tr><td><code>reportSuspicious(id, note)</code></td><td>Anyone with a wallet</td><td>Files a public report</td></tr>
+    <tr><td colspan="3"><b>Free read functions (no wallet):</b> <code>getBatch</code>, <code>batchExists</code>, <code>isExpired</code>, <code>getHistory</code>, <code>getHolders</code>, <code>verifySerial</code>, <code>getParticipant(s)</code>, <code>getAllBatchIds</code>, <code>getBatchesByManufacturer</code>, <code>getShipment</code>, <code>getShipmentsFor</code>, <code>getShipmentsForBatch</code>, <code>getReports</code>, <code>stats</code>, <code>computeBatchId</code>, <code>holdings</code></td></tr>
+  </table>
+</section>
+
+<!-- ═══════════════════════════ PART III ═══════════════════════════ -->
+<section class="part">
+  <div class="part-title"><div class="num">Part III</div><h1>The end-to-end workflow</h1><p>Follow one box from the factory to the patient, then the things that can go wrong.</p></div>
+
+  <h2>22. Life of a medicine box</h2>
+  <ol class="steps">
+    <li><b>Licensing (once).</b> The admin appoints the regulator. The regulator licenses Atlas Pharma Labs (manufacturer), MedLogistics North (distributor) and Pharmacie Al Amal (pharmacy). <i>Function: <code>licenseParticipant</code>.</i></li>
+    <li><b>Production and registration.</b> Atlas produces 240 boxes, lot PCM-26A014. In the app it fills the batch form and uploads the Certificate of Analysis. The browser creates 240 random serials, builds the Merkle tree and hashes the certificate. Atlas signs <code>registerBatch</code>. The batch is now public; Atlas holds 240 boxes.</li>
+    <li><b>Labelling.</b> Atlas prints the QR labels. Each contains batch ID + serial + Merkle proof.</li>
+    <li><b>Shipping to the distributor.</b> Atlas signs <code>createShipment(160 boxes → MedLogistics, "Truck MA-4471, seal #88213")</code>. The boxes are now <i>in transit</i>.</li>
+    <li><b>Verification at reception.</b> MedLogistics sees the incoming shipment with four automatic checks (registered, manufacturer licensed, not recalled, not expired), inspects the goods and signs <code>acceptShipment</code>. Custody officially moves.</li>
+    <li><b>Distribution to pharmacies.</b> MedLogistics ships 40 boxes to Pharmacie Al Amal, which checks and accepts the same way.</li>
+    <li><b>Dispensing.</b> A patient buys a box. The pharmacist scans its QR. The app confirms "genuine, unsold", and the pharmacist signs <code>dispense</code>. That serial is now permanently marked as sold.</li>
+    <li><b>Patient verification.</b> At home, the patient scans the QR with a phone and sees "Authentic, dispensed by Pharmacie Al Amal on …", plus the complete journey of the box.</li>
+  </ol>
+
+  <h2>23. Sequence of transactions</h2>
+  <table>
+    <tr><th>#</th><th>Signed by</th><th>Call</th><th>State after</th></tr>
+    <tr><td>1</td><td>Admin</td><td><code>licenseParticipant(regulator, REGULATOR_ROLE…)</code></td><td>Regulator exists</td></tr>
+    <tr><td>2</td><td>Regulator</td><td><code>licenseParticipant(atlas, MANUFACTURER_ROLE…)</code> (and others)</td><td>Supply chain licensed</td></tr>
+    <tr><td>3</td><td>Atlas</td><td><code>registerBatch({…, serialsRoot, docHash})</code></td><td>Batch Active · Atlas: 240</td></tr>
+    <tr><td>4</td><td>Atlas</td><td><code>createShipment(batch, MedLogistics, 160)</code></td><td>Atlas: 80 · in transit: 160</td></tr>
+    <tr><td>5</td><td>MedLogistics</td><td><code>acceptShipment(1)</code></td><td>MedLogistics: 160</td></tr>
+    <tr><td>6</td><td>MedLogistics</td><td><code>createShipment(batch, Al Amal, 40)</code></td><td>MedLogistics: 120 · in transit: 40</td></tr>
+    <tr><td>7</td><td>Al Amal</td><td><code>acceptShipment(2)</code></td><td>Al Amal: 40</td></tr>
+    <tr><td>8</td><td>Al Amal</td><td><code>dispense(batch, "PCM-…", proof)</code></td><td>Al Amal: 39 · serial sold</td></tr>
+    <tr><td>9</td><td>nobody</td><td><code>verifySerial(...)</code> (free read)</td><td>unchanged</td></tr>
+  </table>
+
+  <h2>24. Exceptions: what happens when things go wrong</h2>
+  <table>
+    <tr><th>Situation</th><th>What the participant does</th><th>Result on-chain</th></tr>
+    <tr><td>Goods arrive damaged or too warm</td><td>Receiver clicks <b>Reject</b> with a reason ("logger shows 14 °C for 3 h")</td><td>Shipment Rejected; boxes back to sender; reason in the public timeline</td></tr>
+    <tr><td>Sender made a mistake</td><td>Sender clicks <b>Cancel shipment</b> before it's accepted</td><td>Shipment Cancelled; boxes back</td></tr>
+    <tr><td>Quality defect found</td><td>Manufacturer or regulator clicks <b>Recall</b> with a reason</td><td>Batch Recalled forever; forward shipping and dispensing blocked; red verdict for everyone</td></tr>
+    <tr><td>Stock of a recalled batch</td><td>Holder ships it <b>back to the manufacturer</b></td><td>Only allowed route; manufacturer accepts it for destruction</td></tr>
+    <tr><td>Counterfeit box with a made-up batch</td><td>Patient scans → "Not registered"; files a report</td><td>Report visible to the regulator</td></tr>
+    <tr><td>Fake box with a real batch but an invented serial</td><td>Scan → "Serial not in this batch"</td><td>Merkle proof fails; dispensing impossible</td></tr>
+    <tr><td>Copied QR from a real box (clone)</td><td>Second scan or sale → "CLONE DETECTED"</td><td><code>dispense</code> reverts with <code>SerialAlreadyDispensed</code></td></tr>
+    <tr><td>Participant's key stolen or licence revoked</td><td>Regulator clicks <b>Suspend</b></td><td>Role revoked; can't act; history kept</td></tr>
+    <tr><td>Someone tries an action they're not allowed</td><td>(e.g. a distributor tries to register a batch)</td><td>Transaction reverts; nothing changes; error message shown</td></tr>
+  </table>
+
+  <h2>25. The demo data story (created by <code>npm run seed</code>)</h2>
+  <table>
+    <tr><th>Batch</th><th>Medicine · maker</th><th>What it demonstrates</th></tr>
+    <tr><td><code>PCM-26A014</code></td><td>Paracetamol 500 mg · Atlas</td><td>Normal flow: Atlas → MedLogistics → two pharmacies; 5 boxes dispensed; one patient report</td></tr>
+    <tr><td><code>AMX-26B007</code></td><td>Amoxicillin 1 g · Atlas</td><td><b>Recall</b> after a failed dissolution test; a pharmacy returns its 20 boxes to Atlas</td></tr>
+    <tr><td><code>IBU-26C221</code></td><td>Ibuprofen 400 mg · Cedar</td><td>A shipment <b>waiting for confirmation</b> in MedLogistics' inbox</td></tr>
+    <tr><td><code>INS-26D003</code></td><td>Insulin glargine · Cedar</td><td><b>Cold-chain rejection</b> then re-delivery; <b>expiring soon</b> warning</td></tr>
+  </table>
+  <p>Plus 7 licensed organisations and a public report about a batch ID that doesn't exist (a fake QR).</p>
+</section>
+
+<!-- ═══════════════════════════ PART IV ═══════════════════════════ -->
+<section class="part">
+  <div class="part-title"><div class="num">Part IV</div><h1>Using the platform: every feature</h1><p>Installation, navigation, and a guided tour of each page with screenshots.</p></div>
+
+  <h2>26. Installing and starting</h2>
+  <p>Requirements: Node.js 18+ (tested on Node 20) and npm. In a terminal, from the <code>blockchain-project</code> folder:</p>
+  <pre><span class="k">npm run</span> setup     <span class="c"># first time only: installs all dependencies</span>
+<span class="k">npm run</span> demo      <span class="c"># starts the blockchain, deploys the contract, loads demo data, opens the website</span></pre>
+  <p>The website opens at <b>http://localhost:5173</b>. Keep the terminal open: closing it stops the blockchain (and erases its data). Other useful commands:</p>
+  <table>
+    <tr><th>Command</th><th>Purpose</th></tr>
+    <tr><td><code>npm test</code></td><td>Run the 32 smart-contract tests</td></tr>
+    <tr><td><code>npm run coverage</code></td><td>Show how much of the contract the tests exercise</td></tr>
+    <tr><td><code>npm run gas</code></td><td>Tests with a gas-cost report</td></tr>
+    <tr><td><code>npm run chain</code> / <code>deploy:local</code> / <code>seed</code> / <code>frontend</code></td><td>The four steps of <code>demo</code>, run separately</td></tr>
+    <tr><td><code>npm run deploy:sepolia</code></td><td>Deploy to the public Sepolia testnet (needs a <code>.env</code> file with an RPC URL and a funded key)</td></tr>
+  </table>
+
+  <h2>27. Accounts and roles in the interface</h2>
+  <div class="two">
+    <div>
+      <p>The <b>account switcher</b> (top right) lets you act as any participant on the local chain, with no MetaMask needed. Each entry is a real Ethereum account (a Hardhat test key) that the seed script licensed.</p>
+      <table>
+        <tr><th>#</th><th>Account</th><th>Role</th></tr>
+        <tr><td>0</td><td>Admin</td><td>Admin</td></tr>
+        <tr><td>1</td><td>National Medicines Authority</td><td>Regulator</td></tr>
+        <tr><td>2</td><td>Atlas Pharma Labs</td><td>Manufacturer</td></tr>
+        <tr><td>3</td><td>Cedar Generics</td><td>Manufacturer</td></tr>
+        <tr><td>4</td><td>MedLogistics North</td><td>Distributor</td></tr>
+        <tr><td>5</td><td>SouthCare Distribution</td><td>Distributor</td></tr>
+        <tr><td>6</td><td>Pharmacie Al Amal</td><td>Pharmacy</td></tr>
+        <tr><td>7</td><td>Pharmacie Centrale</td><td>Pharmacy</td></tr>
+        <tr><td>8</td><td>Patient / Public</td><td>none (unlicensed)</td></tr>
+      </table>
+      <p><b>The left menu adapts to your role:</b> everyone sees Overview, Verify and Batch explorer; manufacturers also get Register batch; supply-chain roles get Stock &amp; shipments; pharmacies get Dispense; regulators and the admin get the Regulator console. "Disconnect" returns to anonymous public mode.</p>
+    </div>
+    <div class="fig"><img src="img/switcher.png"/><div class="cap">Account switcher with the 9 demo accounts and the MetaMask option.</div></div>
+  </div>
+  <div class="two">
+    <div class="fig"><img src="img/toast.png"/><div class="cap">Every action shows a notification: pending → confirmed in block #N with its gas cost and transaction hash.</div></div>
+    <div class="fig"><img src="img/gate.png"/><div class="cap">Pages are protected by role. Here, a pharmacy opens the manufacturer page.</div></div>
+  </div>
+  <div class="box info"><strong>Using MetaMask instead (optional)</strong>Add the network <i>RPC http://127.0.0.1:8545, chain ID 31337</i>; import a private key printed by <code>npm run chain</code>; choose "Connect MetaMask" in the switcher. After restarting the chain, clear MetaMask's activity data (Settings → Advanced) so the transaction counters reset.</div>
+
+  <h2>28. Overview page</h2>
+  <div class="fig"><img src="img/overview.png"/><div class="cap">Overview: explanation, the supply chain at a glance, live statistics read from the contract.</div></div>
+  <ul>
+    <li><b>Hero section:</b> what the platform does, with shortcuts to Verify and the explorer.</li>
+    <li><b>Statistics:</b> batches, custody transfers, boxes dispensed, recalls, reports, participants (from <code>stats()</code>).</li>
+    <li><b>Live ledger activity:</b> the latest contract events, with block number and age, updated each block.</li>
+    <li><b>Recent batches and network participants</b>, plus a "why blockchain" summary.</li>
+  </ul>
+  <div class="fig mid"><img src="img/feed.png"/><div class="cap">The live feed reads events (logs) directly from the blockchain.</div></div>
+
+  <h2>29. Verify a medicine (public)</h2>
+  <p>The most important page: what a patient or pharmacist uses. <b>No account needed.</b> Inputs accepted: a scanned QR (camera or uploaded photo), a pasted verification link, a batch ID, a lot number (e.g. <code>PCM-26A014</code>) or a GTIN. The "Try" chips load the demo batches.</p>
+  <div class="fig"><img src="img/verify-genuine.png"/><div class="cap">Verification of a genuine batch: verdict, batch record, single-box check, certificate check, chain of custody, stock locations.</div></div>
+  <h4>The verdict banner: all possible outcomes</h4>
+  <div class="two">
+    <div class="fig"><img src="img/verdict-recalled.png"/><div class="cap">Recalled batch: reason, date, who recalled it.</div></div>
+    <div class="fig"><img src="img/verdict-fake.png"/><div class="cap">Unknown batch: likely counterfeit.</div></div>
+  </div>
+  <div class="two">
+    <div class="fig"><img src="img/verdict-forged.png"/><div class="cap">Real batch, invented serial: packaging copied.</div></div>
+    <div class="fig"><img src="img/verdict-expiring.png"/><div class="cap">Authentic but expiring soon: warning.</div></div>
+  </div>
+  <h4>Sections of the result</h4>
+  <table>
+    <tr><th>Section</th><th>What it shows / does</th></tr>
+    <tr><td>Batch record</td><td>Product, lot, GTIN, licensed manufacturer, dates, boxes and dispensed count, batch ID, Merkle root. Click any hash or address to copy it.</td></tr>
+    <tr><td>Check an individual box</td><td>Enter a serial: is it issued for this batch (Merkle proof)? Already dispensed, when and by whom? Shows where the proof came from (QR code or manufacturer vault).</td></tr>
+    <tr><td>Certificate of Analysis</td><td>On-chain fingerprint; <i>Open document</i>; <i>Check a file</i>: upload a copy and the app hashes it and says "authentic and unmodified" or "does NOT match".</td></tr>
+    <tr><td>Chain of custody</td><td>Full timeline: registered, shipped (with transport notes), received, rejected, dispensed, recalled, reported, each with actor, time and note.</td></tr>
+    <tr><td>Where is the stock now?</td><td>Each holder's boxes as bars, plus boxes in transit.</td></tr>
+    <tr><td>Share this verification</td><td>QR code of this page; link to the printable box labels.</td></tr>
+    <tr><td>Report a suspicious product</td><td>Describe the problem and submit a permanent on-chain report (the demo patient wallet can be used).</td></tr>
+  </table>
+  <div class="two">
+    <div class="fig"><img src="img/timeline.png"/><div class="cap">Chain of custody timeline.</div></div>
+    <div>
+      <div class="fig"><img src="img/stock.png"/><div class="cap">Where the stock is right now.</div></div>
+      <div class="fig"><img src="img/coa.png"/><div class="cap">Certificate integrity check.</div></div>
+    </div>
+  </div>
+  <div class="box idea"><strong>Try the certificate check</strong>Click <i>Open document</i> and save the file. Upload it with <i>Check a file</i> and you get ✔ authentic. Edit one character, upload again, and you get ✘ altered.</div>
+
+  <h2>30. Batch explorer (public)</h2>
+  <div class="fig"><img src="img/batches.png"/><div class="cap">Every batch ever registered; search and filter by status; click a row to verify it.</div></div>
+  <p>Search by product, lot, GTIN or manufacturer. Filters: All / Active / Expiring / Recalled / Expired, with counts. The Reports column highlights batches with public reports.</p>
+
+  <h2>31. Register batch (manufacturer)</h2>
+  <div class="fig"><img src="img/register.png"/><div class="cap">Batch registration form (left) and a live explanation of the Merkle commitment (right).</div></div>
+  <ol class="steps">
+    <li>Act as <b>Atlas Pharma Labs</b> or <b>Cedar Generics</b> and open <b>Register batch</b>. <i>Fill example</i> pre-fills a realistic batch.</li>
+    <li>Fields: product name and strength, GTIN, lot number, manufacturing and expiry dates, number of boxes, serial prefix, Certificate of Analysis file (only its hash is used), optional document URL.</li>
+    <li>The right panel shows: number of serials, "1 × 32-byte root" stored, proof size per box, gas saved compared to storing each serial.</li>
+    <li>Click <b>Register batch on-chain</b>: serials are generated, the tree is built, the transaction is signed and mined.</li>
+    <li>After success: <b>Print QR labels</b>, download the <b>serial list (JSON)</b>, open the public page, or go ship it.</li>
+  </ol>
+  <div class="fig mid"><img src="img/registered.png"/><div class="cap">Success panel with batch ID, Merkle root and next actions.</div></div>
+  <p><b>My batches</b> (below the form) lists your batches with stock, dispensed count, status, and the actions <i>View</i>, <i>Labels</i> and <i>Recall</i>. Recall opens a confirmation explaining it is irreversible and asks for a public reason.</p>
+
+  <h2>32. Stock &amp; shipments (manufacturer, distributor, pharmacy)</h2>
+  <div class="fig"><img src="img/inventory.png"/><div class="cap">Distributor view: stock counters, incoming deliveries to verify, stock on hand, shipment history.</div></div>
+  <table>
+    <tr><th>Section</th><th>Use</th></tr>
+    <tr><td>Counters</td><td>Boxes in stock, batches held, deliveries awaiting <i>my</i> confirmation, shipments awaiting the receiver</td></tr>
+    <tr><td><b>Incoming: verify at reception</b></td><td>For each delivery: sender, quantity, transport note and the <b>4 automatic checks</b>. Type a reception note, then <b>Confirm receipt</b>, or <b>Reject…</b> with a mandatory reason. A red warning appears if a check fails.</td></tr>
+    <tr><td>My stock</td><td>Each batch you hold. <i>Trace</i> opens its public page. <i>Ship</i> opens the shipping form (or <i>Return to maker</i> if recalled).</td></tr>
+    <tr><td>Sent: waiting for the receiver</td><td>Your pending outgoing shipments, with <i>Cancel shipment</i></td></tr>
+    <tr><td>Shipment history</td><td>All your shipments with status: in transit, accepted, rejected, cancelled</td></tr>
+  </table>
+  <div class="two">
+    <div class="fig"><img src="img/reception.png"/><div class="cap">Reception check before signing.</div></div>
+    <div class="fig"><img src="img/ship-modal.png"/><div class="cap">Ship form: only recipients allowed by the route rules are listed.</div></div>
+  </div>
+
+  <h2>33. Dispense (pharmacy)</h2>
+  <div class="two">
+    <div class="fig"><img src="img/dispense-ok.png"/><div class="cap">Genuine, unsold box: OK to dispense.</div></div>
+    <div class="fig"><img src="img/dispense-clone.png"/><div class="cap">The same box scanned again: CLONE DETECTED.</div></div>
+  </div>
+  <ol class="steps">
+    <li>Act as <b>Pharmacie Al Amal</b> (or Centrale) and open <b>Dispense</b>.</li>
+    <li>Scan the box QR with the camera (or upload a photo of it), or choose a batch from your stock and type the serial. For the demo: <i>pick a random box from the shelf</i>.</li>
+    <li>Read the result. Possible outcomes: OK to dispense / unknown batch / recalled / expired / serial not issued (counterfeit) / CLONE (already dispensed) / genuine but not in your stock.</li>
+    <li>Click <b>Dispense this box</b>. The serial is permanently marked as sold.</li>
+    <li>Demo: <i>scan the same box again</i> to show clone detection.</li>
+  </ol>
+  <p>"My recent dispensations" lists your last sales, read from <code>SerialDispensed</code> events.</p>
+
+  <h2>34. Regulator console (regulator, admin)</h2>
+  <div class="fig"><img src="img/regulator.png"/><div class="cap">Regulator console: participants, licences, reports, regulatory recalls.</div></div>
+  <ul>
+    <li><b>Participant registry:</b> every organisation, role, licence date; <i>Suspend</i> or <i>Reinstate</i>.</li>
+    <li><b>Issue a licence:</b> address (or <i>Use an unlicensed demo address</i>), role, name, location → <i>Grant licence</i>. The admin sees "Appoint a regulator" instead.</li>
+    <li><b>Counterfeit &amp; quality reports:</b> each public report, linked to its batch (or flagged "not on ledger"), with <i>Investigate</i> and <i>Order recall</i>.</li>
+    <li><b>All batches: regulatory recall:</b> recall any batch with a public reason.</li>
+  </ul>
+  <div class="fig small"><img src="img/recall-modal.png"/><div class="cap">Recall confirmation: irreversible, with a public reason.</div></div>
+
+  <h2>35. Box labels (printable)</h2>
+  <div class="fig"><img src="img/labels.png"/><div class="cap">Printable sheet: one QR per box with product, GTIN, lot, expiry and serial.</div></div>
+  <p>Open from <i>Labels</i> (My batches) or <i>Box labels</i> (verify page). The note at the top shows the address encoded in the QR codes. <i>Print</i> produces a clean 3-column sheet. <i>Show more</i> loads more labels. Labels are only available on the device that holds the serial list (the manufacturer's).</p>
+
+  <h2>36. Scanning with a phone</h2>
+  <div class="two">
+    <div>
+      <ol class="steps">
+        <li>Phone and laptop on the <b>same Wi-Fi</b>. If macOS asks whether "node" may accept incoming connections, click <b>Allow</b>.</li>
+        <li>Open a Labels page; check the note shows an address like <code>192.168.x.x</code>, not <code>localhost</code>.</li>
+        <li>Point the phone camera at a label and open the link.</li>
+        <li>The phone shows the verdict, read live from the blockchain through the laptop.</li>
+      </ol>
+      <div class="box warn"><strong>If it doesn't work</strong>Labels printed before a restart are invalid, because the chain is rebuilt with new serials, so reopen the Labels page. University or guest Wi-Fi often blocks device-to-device traffic, so use your phone's hotspot instead.</div>
+    </div>
+    <div class="fig small"><img src="img/phone.png" style="max-width:70%"/><div class="cap">A box verified on a phone.</div></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2>37. 5-minute demo script (for the presentation)</h2>
+  <table>
+    <tr><th>Time</th><th>Act as</th><th>Do</th><th>Say</th></tr>
+    <tr><td>0:00</td><td>Public</td><td>Overview page</td><td>"A shared ledger of genuine medicine batches. Here's live activity from the chain."</td></tr>
+    <tr><td>0:40</td><td>Public</td><td>Verify → <code>PCM-26A014</code></td><td>"No account needed. Genuine batch, full chain of custody, signed at every step."</td></tr>
+    <tr><td>1:20</td><td>Public</td><td>Verify → <code>AMX-26B007</code>, then <i>fake batch</i></td><td>"A recall reaches everyone instantly and can't be undone. An unknown batch is flagged."</td></tr>
+    <tr><td>1:50</td><td>Atlas</td><td>Register batch → Fill example → Register → Print labels</td><td>"240 serials, one 32-byte Merkle root on-chain. Each QR carries its own proof."</td></tr>
+    <tr><td>2:40</td><td>Atlas</td><td>Stock &amp; shipments → Ship 50 to MedLogistics</td><td>"Boxes are now in escrow, not yet owned by the distributor."</td></tr>
+    <tr><td>3:00</td><td>MedLogistics</td><td>Confirm the new batch; Reject the ibuprofen</td><td>"Custody moves only when the receiver signs. Rejections are recorded with a reason."</td></tr>
+    <tr><td>3:40</td><td>Al Amal</td><td>Dispense → random box → Dispense → scan again</td><td>"Each serial can be sold once. A copied QR is caught immediately."</td></tr>
+    <tr><td>4:20</td><td>Regulator</td><td>Regulator console → reports → Recall</td><td>"The authority licenses participants and can recall any batch."</td></tr>
+    <tr><td>4:45</td><td>Phone</td><td>Scan a printed label</td><td>"Any patient can do this."</td></tr>
+  </table>
+
+  <h2>38. Tests and quality</h2>
+  <p><code>npm test</code> runs <b>32 automated tests</b> on a fresh chain each time; coverage ≈ <b>96% of lines</b>. Groups:</p>
+  <table>
+    <tr><th>Group</th><th>What is proven</th></tr>
+    <tr><td>Participants &amp; roles (6)</td><td>Admin appoints regulators; only regulators license; unknown roles rejected; suspension; role swap</td></tr>
+    <tr><td>Batch registration (6)</td><td>Storage and credit; event; duplicates rejected; IDs namespaced per manufacturer; only manufacturers; date/quantity/field validation</td></tr>
+    <tr><td>Two-step custody (8)</td><td>Escrow then transfer on accept; only recipient accepts/rejects; reject returns stock; cancel; route rules; over-shipping blocked; suspended recipient blocked; full history</td></tr>
+    <tr><td>Recall (3)</td><td>Manufacturer and regulator can recall, others can't, no double recall; forward shipping frozen, returns allowed</td></tr>
+    <tr><td>Dispensing &amp; clones (6)</td><td>Valid proof accepted; forged serial rejected; dispense once then clone rejected; non-pharmacy and no-stock rejected; recalled/expired blocked; <b>50,000 serials with a 16-hash proof</b></td></tr>
+    <tr><td>Reporting &amp; views (3)</td><td>Public reports incl. unknown batches; stats; safe lookups</td></tr>
+  </table>
+  <p>Security choices: audited OpenZeppelin libraries; checks before state changes; custom errors; no external calls (no reentrancy risk); Solidity 0.8 built-in overflow checks; no delete functions; one role per account.</p>
+
+  <h2>39. Limitations and future work</h2>
+  <ul>
+    <li><b>Physical link:</b> the chain can't prove a box matches its QR. Mitigated by one-time dispensing; could add tamper-evident seals or NFC chips.</li>
+    <li><b>Local chain:</b> the demo runs on a single local node. Production: deploy to a consortium chain or an Ethereum layer-2 (low fees), with nodes run by the regulator, industry and pharmacists.</li>
+    <li><b>Off-chain storage:</b> serial lists live in the manufacturer's browser in the demo; production would use the manufacturer's serialisation system, with certificates on IPFS.</li>
+    <li><b>Privacy:</b> shipment volumes are public. A permissioned chain or zero-knowledge proofs could hide commercial data.</li>
+    <li><b>Integration:</b> GS1 DataMatrix codes (the industry standard) instead of URL QR codes; links to national verification systems.</li>
+    <li><b>Extensions:</b> temperature sensors (IoT) writing cold-chain data; automatic expiry alerts; a mobile app; analytics on report patterns.</li>
+  </ul>
+
+  <h2>40. Likely exam questions, with answers</h2>
+  <div class="box exam"><strong>Why not just use a database with good security?</strong>Security protects against outsiders, but not against the operator itself or a bribed insider. Here many competing parties must trust the same records. A blockchain removes the single trusted operator: the history is tamper-evident and the rules are enforced by code everyone can audit.</div>
+  <div class="box exam"><strong>What is immutable here, and what isn't?</strong>The contract code and every past transaction are immutable. The <i>current state</i> changes, but only through the contract's functions, and every change is permanently logged. A recall can't be undone; there is no delete.</div>
+  <div class="box exam"><strong>Why a Merkle tree?</strong>Storing 50,000 serials would cost ~1.1 billion gas. A Merkle root is 32 bytes; a proof is log<sub>2</sub>(n) hashes (16 for 50,000), small enough for a QR code, and verifying it on-chain costs ~127k gas when dispensing.</div>
+  <div class="box exam"><strong>How do you prevent a counterfeiter from copying a real QR code?</strong>They can copy it, but each serial can be dispensed only once. After the genuine box is sold, every copy shows "already dispensed / clone", and pharmacies cannot dispense it.</div>
+  <div class="box exam"><strong>What does "chain of custody" mean in your system?</strong>Every transfer requires two signatures (send + accept); boxes are escrowed in between; each event stores who, when, how many and a note (vehicle, seal, temperature). The full history is readable by anyone.</div>
+  <div class="box exam"><strong>Who pays gas? Do patients pay?</strong>Writers pay (manufacturers, distributors, pharmacies) as an operating cost. Patients only read, which is free.</div>
+  <div class="box exam"><strong>What if a manufacturer registers a bad batch?</strong>The blockchain can't stop a licensed party from lying, but the lie is signed and permanent, so accountability is guaranteed. The regulator can recall the batch and suspend the manufacturer.</div>
+  <div class="box exam"><strong>What if a private key is stolen?</strong>The regulator suspends the compromised address (its role is revoked immediately) and licenses a new one. Past history stays intact.</div>
+  <div class="box exam"><strong>Is your blockchain decentralised?</strong>The development chain (Hardhat) is a single local node, used for testing. The same contract runs unchanged on any EVM network; production would use a consortium or public network with independent nodes.</div>
+  <div class="box exam"><strong>What's stored off-chain and why?</strong>Full serial lists and documents, because of cost and privacy. Only their hashes and roots go on-chain, which is enough to prove integrity.</div>
+
+  <h2>41. Glossary</h2>
+  <table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td>Address</td><td>20-byte public identifier of an account (e.g. <code>0x976E…0aa9</code>)</td></tr>
+    <tr><td>Block</td><td>A group of transactions plus a header linking to the previous block's hash</td></tr>
+    <tr><td>Consensus</td><td>The protocol by which nodes agree on the next valid block</td></tr>
+    <tr><td>EOA</td><td>Externally owned account: controlled by a private key</td></tr>
+    <tr><td>Escrow</td><td>Holding assets in a neutral state until a condition is met (receiver accepts)</td></tr>
+    <tr><td>Event / log</td><td>A record emitted by a contract during a transaction, searchable by apps</td></tr>
+    <tr><td>EVM</td><td>Ethereum Virtual Machine: executes contract code identically on all nodes</td></tr>
+    <tr><td>Gas</td><td>Unit measuring computation cost; paid in ETH by the transaction sender</td></tr>
+    <tr><td>Hash</td><td>Fixed-size fingerprint of data (Keccak-256 here)</td></tr>
+    <tr><td>Hardhat</td><td>Ethereum development toolkit: local chain, compiler, tests, scripts</td></tr>
+    <tr><td>Merkle root / proof</td><td>Single hash committing a whole list / the sibling hashes proving an item is in it</td></tr>
+    <tr><td>MetaMask</td><td>Browser wallet that stores keys and signs transactions</td></tr>
+    <tr><td>Node</td><td>A computer running the blockchain software and holding a copy of the ledger</td></tr>
+    <tr><td>Private / public key</td><td>Secret signing key / its shareable counterpart used to verify signatures</td></tr>
+    <tr><td>Revert</td><td>Abort a transaction; all its changes are undone</td></tr>
+    <tr><td>Role</td><td>A permission (e.g. PHARMACY_ROLE) granted to addresses via AccessControl</td></tr>
+    <tr><td>Sepolia</td><td>A public Ethereum test network (free test ETH)</td></tr>
+    <tr><td>Smart contract</td><td>A program deployed on a blockchain whose rules everyone can verify and nobody can bypass</td></tr>
+    <tr><td>Solidity</td><td>The programming language of Ethereum smart contracts</td></tr>
+    <tr><td>Transaction</td><td>A signed message that changes blockchain state</td></tr>
+    <tr><td>View function / call</td><td>A read-only, free query of contract state</td></tr>
+  </table>
+  <h3>Project files</h3>
+  <pre>contracts/PharmaChain.sol      the smart contract
+test/PharmaChain.test.js       32 tests
+scripts/deploy.js | seed.js    deployment + demo data
+frontend/src/lib/chain.ts      blockchain access, types, error messages
+frontend/src/lib/state.tsx     wallet, accounts, live block updates, notifications
+frontend/src/lib/vault.ts      serial generation, Merkle trees, QR encoding
+frontend/src/pages/*.tsx       Overview, Verify, Batches, Manufacture, Inventory, Dispense, Regulator, Labels
+docs/                          this guide and its screenshots</pre>
+</section>
+</body>
+</html>
