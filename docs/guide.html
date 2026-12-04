@@ -377,7 +377,7 @@
     <tr><td>Privacy</td><td>Public chain data is visible to everyone.</td><td>Only what should be public goes on-chain. Documents are stored as hashes. Serials are stored as hashes when dispensed.</td></tr>
     <tr><td>Cost and speed</td><td>Writes cost gas. Public chains handle limited transactions per second.</td><td>Merkle roots instead of per-serial storage. Reads are free. A consortium or layer-2 chain would be used in production.</td></tr>
     <tr><td>Key management</td><td>Lose your private key and you lose your account. A stolen key lets the thief act as you.</td><td>The regulator can suspend a compromised participant and license a new address.</td></tr>
-    <tr><td>Immutable code</td><td>Bugs can't be patched in place.</td><td>32 tests, audited OpenZeppelin libraries. A new version would be deployed for upgrades.</td></tr>
+    <tr><td>Immutable code</td><td>Bugs can't be patched in place.</td><td>34 tests, audited OpenZeppelin libraries. A new version would be deployed for upgrades.</td></tr>
   </table>
 </section>
 
@@ -426,7 +426,7 @@
     <tr><th>Component</th><th>Technology</th><th>Role</th></tr>
     <tr><td>Smart contract</td><td>Solidity 0.8.24, OpenZeppelin 5 (AccessControl, MerkleProof)</td><td>All business rules and on-chain data</td></tr>
     <tr><td>Development chain</td><td>Hardhat Network (local EVM, chain ID 31337)</td><td>Runs the contract on your laptop</td></tr>
-    <tr><td>Tests</td><td>Hardhat + Mocha/Chai (32 tests)</td><td>Proves the rules work</td></tr>
+    <tr><td>Tests</td><td>Hardhat + Mocha/Chai (34 tests)</td><td>Proves the rules work</td></tr>
     <tr><td>Scripts</td><td><code>deploy.js</code>, <code>seed.js</code></td><td>Deploy the contract; create demo data</td></tr>
     <tr><td>Frontend</td><td>React 18, TypeScript, Vite, ethers v6, react-router</td><td>User interface</td></tr>
     <tr><td>Merkle trees</td><td>@openzeppelin/merkle-tree</td><td>Builds trees and proofs off-chain</td></tr>
@@ -763,7 +763,7 @@
   </table>
 
   <h2>38. Tests and quality</h2>
-  <p><code>npm test</code> runs <b>32 automated tests</b> on a fresh chain each time; coverage ≈ <b>96% of lines</b>. Groups:</p>
+  <p><code>npm test</code> runs <b>34 automated tests</b> on a fresh chain each time; coverage ≈ <b>96% of lines</b>. Groups:</p>
   <table>
     <tr><th>Group</th><th>What is proven</th></tr>
     <tr><td>Participants &amp; roles (6)</td><td>Admin appoints regulators; only regulators license; unknown roles rejected; suspension; role swap</td></tr>
@@ -824,7 +824,7 @@
   </table>
   <h3>Project files</h3>
   <pre>contracts/PharmaChain.sol      the smart contract
-test/PharmaChain.test.js       32 tests
+test/PharmaChain.test.js       34 tests
 scripts/deploy.js | seed.js    deployment + demo data
 frontend/src/lib/chain.ts      blockchain access, types, error messages
 frontend/src/lib/state.tsx     wallet, accounts, live block updates, notifications

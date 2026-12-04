@@ -113,6 +113,27 @@ describe("PharmaChain", () => {
       expect(await pc.hasRole(R.DIS, distributor)).to.equal(false);
       expect(await pc.hasRole(R.PHA, distributor)).to.equal(true);
     });
+
+    it("the admin can never hold a licence (separation of powers)", async () => {
+      const { pc, R, admin, regulator } = await loadFixture(deployFixture);
+      // a regulator cannot license the admin as a pharmacy…
+      await expect(pc.connect(regulator).licenseParticipant(admin, R.PHA, "Admin Pharmacy", "Chlef"))
+        .to.be.revertedWithCustomError(pc, "AdminCannotHoldLicence");
+      // …and the admin cannot appoint itself regulator
+      await expect(pc.connect(admin).licenseParticipant(admin, R.REG, "Self-appointed", "Algiers"))
+        .to.be.revertedWithCustomError(pc, "AdminCannotHoldLicence");
+      expect((await pc.getParticipant(admin)).active).to.equal(false);
+    });
+
+    it("a licensed participant can never be made admin", async () => {
+      const { pc, admin, pharmacy, patient } = await loadFixture(deployFixture);
+      const ADMIN = await pc.DEFAULT_ADMIN_ROLE();
+      await expect(pc.connect(admin).grantRole(ADMIN, pharmacy))
+        .to.be.revertedWithCustomError(pc, "AdminCannotHoldLicence");
+      // an unlicensed address can still become a co-admin
+      await pc.connect(admin).grantRole(ADMIN, patient);
+      expect(await pc.hasRole(ADMIN, patient)).to.equal(true);
+    });
   });
 
   describe("batch registration", () => {

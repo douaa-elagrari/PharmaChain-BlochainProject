@@ -201,6 +201,7 @@ const ERROR_TEXT: Record<string, string> = {
   InvalidSerialProof: "This serial number is NOT part of the batch — possible counterfeit.",
   SerialAlreadyDispensed: "This serial was already dispensed — possible cloned box!",
   AccessControlUnauthorizedAccount: "Your account doesn't have the required role.",
+  AdminCannotHoldLicence: "This address is the network admin. The admin may not also hold a licence (conflict of interest): use a different wallet.",
 };
 
 export function explainError(e: any): string {

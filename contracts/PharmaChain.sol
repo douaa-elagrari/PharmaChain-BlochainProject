@@ -195,6 +195,8 @@ contract PharmaChain is AccessControl {
     error ShipmentNotPending(uint256 shipmentId);
     error InvalidSerialProof();
     error SerialAlreadyDispensed(address pharmacy, uint64 timestamp);
+    /// The admin only appoints regulators; it may never also be a licensed participant (conflict of interest).
+    error AdminCannotHoldLicence();
 
     constructor(address admin) {
         if (admin == address(0)) revert InvalidAddress();
@@ -204,6 +206,17 @@ contract PharmaChain is AccessControl {
         _setRoleAdmin(DISTRIBUTOR_ROLE, REGULATOR_ROLE);
         _setRoleAdmin(PHARMACY_ROLE, REGULATOR_ROLE);
         _shipments.push(); // burn id 0
+    }
+
+    // ═════════════════════════ Separation of powers ═════════════════════════
+
+    /// @dev Every role grant passes through here, including AccessControl's public grantRole.
+    ///      The admin role and an active participant licence are mutually exclusive.
+    function _grantRole(bytes32 role, address account) internal override returns (bool) {
+        if (role == DEFAULT_ADMIN_ROLE ? _participants[account].active : hasRole(DEFAULT_ADMIN_ROLE, account)) {
+            revert AdminCannotHoldLicence();
+        }
+        return super._grantRole(role, account);
     }
 
     // ═════════════════════════ Participants ═════════════════════════
@@ -219,6 +232,7 @@ contract PharmaChain is AccessControl {
     {
         if (account == address(0)) revert InvalidAddress();
         if (!_isOperationalRole(role)) revert InvalidRole();
+        if (hasRole(DEFAULT_ADMIN_ROLE, account)) revert AdminCannotHoldLicence();
         if (bytes(name).length == 0) revert EmptyField();
 
         Participant storage p = _participants[account];

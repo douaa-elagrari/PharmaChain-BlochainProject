@@ -43,7 +43,7 @@ npm run frontend       #             start the React app
 ```
 
 ```bash
-npm test               # 32 contract tests
+npm test               # 34 contract tests
 npm run gas            # tests with a gas report
 npm run coverage       # Solidity coverage
 ```
@@ -130,7 +130,7 @@ flowchart LR
 ## Project structure
 ```
 contracts/PharmaChain.sol      smart contract
-test/PharmaChain.test.js       32 tests (roles, registration, custody, recall, Merkle, clones, reports)
+test/PharmaChain.test.js       34 tests (roles, registration, custody, recall, Merkle, clones, reports)
 scripts/deploy.js | seed.js    deployment + demo data
 frontend/src/lib/              chain access, wallet/state, serial vault & QR encoding
 frontend/src/pages/            Overview, Verify, Batches, Manufacture, Inventory, Dispense, Regulator, Labels
