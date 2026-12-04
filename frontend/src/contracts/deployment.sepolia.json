@@ -1,9 +1,9 @@
 {
   "network": "sepolia",
   "chainId": 11155111,
-  "address": "0x28A598fd469e07EA356D9047Fd0E536eD1F3194D",
-  "deployBlock": 12269575,
-  "deployedAt": "2026-12-04T12:43:53.041Z",
+  "address": "0x4e771cAc0D947D632Ad1d9Df88735B4e466Da516",
+  "deployBlock": 12270562,
+  "deployedAt": "2026-12-04T16:24:37.304Z",
   "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
   "abi": [
     {
@@ -36,6 +36,11 @@
         }
       ],
       "name": "AccessControlUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AdminCannotHoldLicence",
       "type": "error"
     },
     {
