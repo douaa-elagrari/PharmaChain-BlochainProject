@@ -1,5 +1,16 @@
 import { Contract, Interface, JsonRpcProvider, ethers, type ContractRunner } from "ethers";
-import deployment from "../contracts/deployment.json";
+import localDeployment from "../contracts/deployment.json";
+
+/**
+ * Which deployment to use. The laptop demo (localhost / Wi-Fi address) uses deployment.json, the local chain.
+ * A hosted copy (Vercel, Netlify…) uses deployment.sepolia.json, the public testnet, because it can't reach a laptop.
+ * VITE_DEPLOYMENT=local|sepolia forces one or the other.
+ */
+const PUBLIC_DEPLOYMENTS = import.meta.glob("../contracts/deployment.*.json", { eager: true, import: "default" }) as Record<string, unknown>;
+const HOST = window.location.hostname;
+const ON_LAPTOP = ["localhost", "127.0.0.1", "[::1]"].includes(HOST) || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(HOST);
+const WANTED: string = import.meta.env.VITE_DEPLOYMENT || (ON_LAPTOP ? "local" : "sepolia");
+const deployment = (WANTED !== "local" && PUBLIC_DEPLOYMENTS[`../contracts/deployment.${WANTED}.json`]) || localDeployment;
 
 export type Deployment = {
   network: string;

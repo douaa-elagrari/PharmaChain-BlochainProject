@@ -40,6 +40,11 @@ async function main() {
     )
   );
   console.log(`Wrote frontend/src/contracts/deployment.json`);
+  if (!["localhost", "hardhat"].includes(hre.network.name)) {
+    // Hosted copies of the site read this file (see frontend/src/lib/chain.ts); the laptop demo keeps using deployment.json.
+    fs.copyFileSync(path.join(OUT_DIR, "deployment.json"), path.join(OUT_DIR, `deployment.${hre.network.name}.json`));
+    console.log(`Wrote frontend/src/contracts/deployment.${hre.network.name}.json (used by the hosted website)`);
+  }
 
   if (hre.network.name === "sepolia" && process.env.ETHERSCAN_API_KEY) {
     console.log("Waiting for confirmations before Etherscan verification…");
