@@ -63,10 +63,12 @@ npm run coverage       # Solidity coverage
 ### Public testnet (Sepolia)
 ```bash
 cp .env.example .env   # fill SEPOLIA_RPC_URL and DEPLOYER_PRIVATE_KEY (and ETHERSCAN_API_KEY to auto-verify)
-npm run deploy:sepolia
-VITE_RPC_URL=<your sepolia rpc> npm run frontend
+npm run deploy:sepolia   # writes frontend/src/contracts/deployment.sepolia.json
+npm run seed:sepolia     # optional: the same demo story, on the public testnet
 ```
-The deployer account becomes the admin. Appoint a regulator from the Regulator console and license participants from there.
+The deployer account becomes the admin. `seed:sepolia` creates 8 participant wallets (keys saved in the git-ignored `.sepolia-wallets.json`, which you can import into MetaMask), tops each one up with a little of the admin's test ETH, and replays the demo supply chain. It needs about 0.0015 test ETH at today's fees, and running it again does nothing. Without it, appoint a regulator from the Regulator console and license participants from there.
+
+The site picks its blockchain by where it runs: on `localhost` or a Wi-Fi address it uses the local chain (`deployment.json`), and on a hosted copy (Vercel, Netlify…) it uses `deployment.sepolia.json`. Set `VITE_DEPLOYMENT=local|sepolia` to force one.
 
 ---
 

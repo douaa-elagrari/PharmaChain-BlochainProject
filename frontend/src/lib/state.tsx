@@ -115,6 +115,9 @@ export const DEMO_ACCOUNTS = [
   { label: "Pharmacie Al Amal", key: "0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e" },
   { label: "Pharmacie Centrale", key: "0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356" },
   { label: "Patient / Public", key: "0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97" },
+  { label: "Sahel Pharma Distribution", key: "0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6" },
+  { label: "Pharmacie Ennour", key: "0xf214f2b2cd398c806f84e317254e0f0b801d0643303237d97a22a48e01628897" },
+  { label: "Pharmacie El Chifa", key: "0x701b615bbdfb9de65240bc28bd21bbc0d996645a3dd57e7b12bc2bdf6f192c82" },
 ];
 
 type WalletState = {

@@ -32,20 +32,20 @@ async function deployFixture() {
     PHA: await pc.PHARMACY_ROLE(),
   };
 
-  await pc.connect(admin).licenseParticipant(regulator, R.REG, "National Medicines Agency", "Rabat");
-  await pc.connect(regulator).licenseParticipant(maker, R.MAN, "Atlas Pharma Labs", "Casablanca");
-  await pc.connect(regulator).licenseParticipant(maker2, R.MAN, "Cedar Generics", "Tangier");
-  await pc.connect(regulator).licenseParticipant(distributor, R.DIS, "MedLogistics", "Kenitra");
-  await pc.connect(regulator).licenseParticipant(distributor2, R.DIS, "SouthCare Distribution", "Agadir");
-  await pc.connect(regulator).licenseParticipant(pharmacy, R.PHA, "Pharmacie Al Amal", "Rabat");
-  await pc.connect(regulator).licenseParticipant(pharmacy2, R.PHA, "Pharmacie Centrale", "Fes");
+  await pc.connect(admin).licenseParticipant(regulator, R.REG, "National Medicines Agency", "Algiers");
+  await pc.connect(regulator).licenseParticipant(maker, R.MAN, "Atlas Pharma Labs", "Algiers — Rouiba");
+  await pc.connect(regulator).licenseParticipant(maker2, R.MAN, "Cedar Generics", "Oran");
+  await pc.connect(regulator).licenseParticipant(distributor, R.DIS, "MedLogistics", "Blida");
+  await pc.connect(regulator).licenseParticipant(distributor2, R.DIS, "SouthCare Distribution", "Ghardaïa");
+  await pc.connect(regulator).licenseParticipant(pharmacy, R.PHA, "Pharmacie Al Amal", "Algiers");
+  await pc.connect(regulator).licenseParticipant(pharmacy2, R.PHA, "Pharmacie Centrale", "Constantine");
 
   const serials = makeSerials("PCM500-L001", 100);
   const tree = makeTree(serials);
   const now = await time.latest();
   const input = {
     productName: "Paracetamol 500 mg tablets",
-    gtin: "06111234567890",
+    gtin: "06131234567893",
     batchNumber: "L001",
     manufacturedAt: now - 10 * DAY,
     expiresAt: now + 365 * DAY,
@@ -109,7 +109,7 @@ describe("PharmaChain", () => {
 
     it("re-licensing with a new role swaps roles (one role per account)", async () => {
       const { pc, R, regulator, distributor } = await loadFixture(deployFixture);
-      await pc.connect(regulator).licenseParticipant(distributor, R.PHA, "MedLogistics Retail", "Kenitra");
+      await pc.connect(regulator).licenseParticipant(distributor, R.PHA, "MedLogistics Retail", "Blida");
       expect(await pc.hasRole(R.DIS, distributor)).to.equal(false);
       expect(await pc.hasRole(R.PHA, distributor)).to.equal(true);
     });

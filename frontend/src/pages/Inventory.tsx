@@ -166,7 +166,7 @@ function ShipModal({ row, onClose }: { row: StockRow; onClose: () => void }) {
             <input type="number" min={1} max={row.held} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
           </Field>
           <Field label="Transport note" hint="Vehicle, seal number, temperature logger… recorded on-chain.">
-            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Truck MA-4471 · seal #88214 · logger L-553" />
+            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Truck 16-4471 · seal #88214 · logger L-553" />
           </Field>
           <p className="muted small">The boxes leave your stock now and are held in escrow until the recipient confirms. If they reject, the boxes return to you.</p>
           <button className="btn btn-primary" disabled={!to || qty < 1 || qty > row.held}><Icon name="truck" /> Send shipment</button>

@@ -17,6 +17,15 @@ const NAV: NavItem[] = [
 
 function AccountSwitcher() {
   const { address, role, profile, mode, demoIndex, useDemo, connectMetaMask, disconnect } = useWallet();
+  /** Opens MetaMask's account picker; the accountsChanged listener then reloads the profile. */
+  const switchMetaMaskAccount = async () => {
+    try {
+      await (window as any).ethereum?.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+      await connectMetaMask();
+    } catch {
+      /* user closed the picker */
+    }
+  };
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -49,6 +58,11 @@ function AccountSwitcher() {
               <div className="menu-sep" />
             </>
           )}
+          {mode === "metamask" && (
+            <button className="menu-item" onClick={() => { switchMetaMaskAccount(); setOpen(false); }}>
+              <span><Icon name="users" size={14} /> Switch MetaMask account…</span>
+            </button>
+          )}
           <button className="menu-item" onClick={() => { connectMetaMask(); setOpen(false); }}>
             <span><Icon name="wallet" size={14} /> {mode === "metamask" ? "Reconnect MetaMask" : "Connect MetaMask"}</span>
           </button>
@@ -60,7 +74,7 @@ function AccountSwitcher() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { role } = useWallet();
+  const { role, isAdmin } = useWallet();
   const { block, online } = useBlock();
   const loc = useLocation();
   const [menu, setMenu] = useState(false);
@@ -77,7 +91,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
         <nav>
-          {NAV.filter((n) => !n.roles || n.roles.includes(role)).map((n) => (
+          {NAV.filter((n) => !n.roles || n.roles.includes(role) || (isAdmin && n.roles.includes("ADMIN"))).map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
               <Icon name={n.icon} /> {n.label}
             </NavLink>

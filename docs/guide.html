@@ -391,7 +391,7 @@
     <tr><td><b>Batch / lot</b></td><td>A quantity of a medicine produced in <i>one</i> manufacturing run, under the same conditions and from the same raw materials. All boxes share one batch number, manufacturing date and expiry date.</td><td>240 boxes of paracetamol, lot <code>PCM-26A014</code></td></tr>
     <tr><td><b>Batch number</b></td><td>The code printed on the box identifying the run. Formats vary by manufacturer.</td><td><code>PCM</code>=paracetamol, <code>26</code>=2026, <code>A</code>=line, <code>014</code>=14th run (invented)</td></tr>
     <tr><td><b>Serial number</b></td><td>A unique ID for one individual box. Real systems (e.g. the EU Falsified Medicines Directive) require <i>random</i>, non-guessable serials.</td><td><code>PCM-MZPP7KPHFS</code></td></tr>
-    <tr><td><b>GTIN</b></td><td>Global Trade Item Number: the barcode product code (GS1). It identifies the product, not the box.</td><td><code>06118000100015</code> (611 = Morocco prefix, invented)</td></tr>
+    <tr><td><b>GTIN</b></td><td>Global Trade Item Number: the barcode product code (GS1). It identifies the product, not the box.</td><td><code>06130001000014</code> (613 = Algeria GS1 prefix; the rest is invented)</td></tr>
     <tr><td><b>Certificate of Analysis (CoA)</b></td><td>Quality-control report proving the batch passed its tests before release.</td><td><code>frontend/public/coa/PCM-26A014.txt</code></td></tr>
     <tr><td><b>Recall</b></td><td>Withdrawal of a faulty batch from the market. Done at <b>batch</b> level: "recall lot X", not every box ever made.</td><td>Amoxicillin <code>AMX-26B007</code> (failed dissolution test)</td></tr>
     <tr><td><b>Chain of custody</b></td><td>The documented sequence of who held the goods, when, and under what conditions.</td><td>Factory → MedLogistics → Pharmacie Al Amal</td></tr>
@@ -541,7 +541,7 @@
     <li><b>Licensing (once).</b> The admin appoints the regulator. The regulator licenses Atlas Pharma Labs (manufacturer), MedLogistics North (distributor) and Pharmacie Al Amal (pharmacy). <i>Function: <code>licenseParticipant</code>.</i></li>
     <li><b>Production and registration.</b> Atlas produces 240 boxes, lot PCM-26A014. In the app it fills the batch form and uploads the Certificate of Analysis. The browser creates 240 random serials, builds the Merkle tree and hashes the certificate. Atlas signs <code>registerBatch</code>. The batch is now public; Atlas holds 240 boxes.</li>
     <li><b>Labelling.</b> Atlas prints the QR labels. Each contains batch ID + serial + Merkle proof.</li>
-    <li><b>Shipping to the distributor.</b> Atlas signs <code>createShipment(160 boxes → MedLogistics, "Truck MA-4471, seal #88213")</code>. The boxes are now <i>in transit</i>.</li>
+    <li><b>Shipping to the distributor.</b> Atlas signs <code>createShipment(160 boxes → MedLogistics, "Truck 16-4471, seal #88213")</code>. The boxes are now <i>in transit</i>.</li>
     <li><b>Verification at reception.</b> MedLogistics sees the incoming shipment with four automatic checks (registered, manufacturer licensed, not recalled, not expired), inspects the goods and signs <code>acceptShipment</code>. Custody officially moves.</li>
     <li><b>Distribution to pharmacies.</b> MedLogistics ships 40 boxes to Pharmacie Al Amal, which checks and accepts the same way.</li>
     <li><b>Dispensing.</b> A patient buys a box. The pharmacist scans its QR. The app confirms "genuine, unsold", and the pharmacist signs <code>dispense</code>. That serial is now permanently marked as sold.</li>

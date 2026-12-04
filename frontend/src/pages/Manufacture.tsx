@@ -37,7 +37,7 @@ function ManufactureInner() {
 
   const fillExample = () => {
     const n = Math.floor(Math.random() * 900 + 100);
-    setForm((f) => ({ ...f, productName: "Metformin 850 mg — 30 tablets", gtin: "06118000500017", batchNumber: `MET-26E${n}`, quantity: 300, prefix: "MET" }));
+    setForm((f) => ({ ...f, productName: "Metformin 850 mg — 30 tablets", gtin: "06130005000010", batchNumber: `MET-26E${n}`, quantity: 300, prefix: "MET" }));
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -91,7 +91,7 @@ function ManufactureInner() {
           <form className="form" onSubmit={submit}>
             <Field label="Product name & strength"><input required value={form.productName} onChange={set("productName")} placeholder="Paracetamol 500 mg — 20 tablets" /></Field>
             <div className="form-row">
-              <Field label="GTIN (product code)"><input required value={form.gtin} onChange={set("gtin")} placeholder="06118000100015" /></Field>
+              <Field label="GTIN (product code)"><input required value={form.gtin} onChange={set("gtin")} placeholder="06130001000014" /></Field>
               <Field label="Batch / lot number"><input required value={form.batchNumber} onChange={set("batchNumber")} placeholder="PCM-26A015" /></Field>
             </div>
             <div className="form-row">

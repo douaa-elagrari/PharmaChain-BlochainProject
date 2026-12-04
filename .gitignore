@@ -7,3 +7,5 @@ coverage
 coverage.json
 typechain-types
 .env
+.*-wallets.json
+.DS_Store

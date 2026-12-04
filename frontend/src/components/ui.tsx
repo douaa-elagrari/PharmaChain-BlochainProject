@@ -161,8 +161,8 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 }
 
 export function RequireRole({ allowed, children }: { allowed: RoleName[]; children: ReactNode }) {
-  const { role, address } = useWallet();
-  if (allowed.includes(role)) return <>{children}</>;
+  const { role, address, isAdmin } = useWallet();
+  if (allowed.includes(role) || (isAdmin && allowed.includes("ADMIN"))) return <>{children}</>;
   return (
     <div className="gate">
       <Icon name="shield" size={40} />

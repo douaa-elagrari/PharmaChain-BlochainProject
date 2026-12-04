@@ -17,10 +17,14 @@ async function main() {
 
   const artifact = await hre.artifacts.readArtifact("PharmaChain");
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  const isLocal = hre.network.name === "localhost" || hre.network.name === "hardhat";
+  // Local chain → deployment.json (the laptop demo). Public network → deployment.<network>.json, which hosted
+  // copies of the site read (see frontend/src/lib/chain.ts), so deploying publicly never breaks the local demo.
+  const file = isLocal ? "deployment.json" : `deployment.${hre.network.name}.json`;
   // A fresh deployment invalidates any serials generated for a previous one.
-  fs.writeFileSync(path.join(OUT_DIR, "seed-serials.json"), "{}\n");
+  fs.writeFileSync(path.join(OUT_DIR, isLocal ? "seed-serials.json" : `seed-serials.${hre.network.name}.json`), "{}\n");
   fs.writeFileSync(
-    path.join(OUT_DIR, "deployment.json"),
+    path.join(OUT_DIR, file),
     JSON.stringify(
       {
         network: hre.network.name,
@@ -29,22 +33,14 @@ async function main() {
         deployBlock: receipt.blockNumber,
         deployedAt: new Date().toISOString(),
         // Public, key-less RPC shipped to the browser (never the private SEPOLIA_RPC_URL, which may contain an API key).
-        rpcUrl:
-          hre.network.name === "localhost" || hre.network.name === "hardhat"
-            ? "http://127.0.0.1:8545"
-            : process.env.PUBLIC_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
+        rpcUrl: isLocal ? "http://127.0.0.1:8545" : process.env.PUBLIC_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
         abi: artifact.abi,
       },
       null,
       2
     )
   );
-  console.log(`Wrote frontend/src/contracts/deployment.json`);
-  if (!["localhost", "hardhat"].includes(hre.network.name)) {
-    // Hosted copies of the site read this file (see frontend/src/lib/chain.ts); the laptop demo keeps using deployment.json.
-    fs.copyFileSync(path.join(OUT_DIR, "deployment.json"), path.join(OUT_DIR, `deployment.${hre.network.name}.json`));
-    console.log(`Wrote frontend/src/contracts/deployment.${hre.network.name}.json (used by the hosted website)`);
-  }
+  console.log(`Wrote frontend/src/contracts/${file}`);
 
   if (hre.network.name === "sepolia" && process.env.ETHERSCAN_API_KEY) {
     console.log("Waiting for confirmations before Etherscan verification…");

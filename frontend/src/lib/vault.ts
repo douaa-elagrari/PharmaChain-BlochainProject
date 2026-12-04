@@ -9,8 +9,12 @@
  */
 import { StandardMerkleTree } from "@openzeppelin/merkle-tree";
 import { ethers } from "ethers";
-import seed from "../contracts/seed-serials.json";
-import { DEPLOYMENT } from "./chain";
+import localSeed from "../contracts/seed-serials.json";
+import { DEPLOYMENT, IS_LOCAL } from "./chain";
+
+// Serials of the demo batches seeded by scripts/seed.js, one file per network.
+const PUBLIC_SEEDS = import.meta.glob("../contracts/seed-serials.*.json", { eager: true, import: "default" }) as Record<string, unknown>;
+const seed = (IS_LOCAL ? localSeed : PUBLIC_SEEDS[`../contracts/seed-serials.${DEPLOYMENT.network}.json`] ?? {}) as Record<string, unknown>;
 
 type Entry = { batchNumber: string; serials: string[]; tree: any };
 const KEY = `pharmachain.vault.${DEPLOYMENT.address}`;

@@ -12,6 +12,7 @@
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
     "seed": "hardhat run scripts/seed.js --network localhost",
+    "seed:sepolia": "hardhat run scripts/seed.js --network sepolia",
     "frontend": "npm --prefix frontend run dev",
     "setup": "npm install && npm --prefix frontend install",
     "demo": "concurrently -k -n chain,app -c blue,green \"hardhat node --hostname 127.0.0.1\" \"wait-on tcp:127.0.0.1:8545 && npm run deploy:local && npm run seed && npm run frontend\""

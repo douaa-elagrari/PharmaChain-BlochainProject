@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ethers } from "ethers";
-import { BatchStatus, ROLES, fetchAllBatches, fmtDate, fmtDateTime, reader, type Batch, type RoleName } from "../lib/chain";
+import { BatchStatus, IS_LOCAL, ROLES, fetchAllBatches, fmtDate, fmtDateTime, reader, type Batch, type RoleName } from "../lib/chain";
 import { DEMO_ACCOUNTS, useChainQuery, useParticipants, useWallet } from "../lib/state";
 import { BatchBadge, Card, Empty, Field, Hash, Icon, Modal, PageHeader, Party, RequireRole, RoleBadge, Stat } from "../components/ui";
 
@@ -14,7 +14,7 @@ export default function Regulator() {
 }
 
 function RegulatorInner() {
-  const { role, tx } = useWallet();
+  const { role, tx, isAdmin: walletIsAdmin } = useWallet();
   const nav = useNavigate();
   const participants = useParticipants();
   const { data: reports } = useChainQuery(async () => {
@@ -26,7 +26,7 @@ function RegulatorInner() {
   const [recall, setRecall] = useState<Batch | null>(null);
   const [reason, setReason] = useState("");
 
-  const isAdmin = role === "ADMIN";
+  const isAdmin = role === "ADMIN" || (walletIsAdmin && role !== "REGULATOR");
   const allowedRoles: RoleName[] = isAdmin ? ["REGULATOR"] : ["MANUFACTURER", "DISTRIBUTOR", "PHARMACY"];
   const [form, setForm] = useState({ account: "", role: allowedRoles[0], name: "", location: "" });
 
@@ -82,7 +82,7 @@ function RegulatorInner() {
             const rc = await tx(`Licensing ${form.name}`, (c) => c.licenseParticipant(form.account.trim(), ROLES[form.role as keyof typeof ROLES], form.name.trim(), form.location.trim()));
             if (rc) setForm({ account: "", role: allowedRoles[0], name: "", location: "" });
           }}>
-            <Field label="Wallet address" hint={<button type="button" className="link" onClick={suggest}>Use an unlicensed demo address</button>}>
+            <Field label="Wallet address" hint={IS_LOCAL ? <button type="button" className="link" onClick={suggest}>Use an unlicensed demo address</button> : "Paste the MetaMask address (0x…) of the organisation"}>
               <input required value={form.account} onChange={(e) => setForm({ ...form, account: e.target.value })} placeholder="0x…" />
             </Field>
             <Field label="Role">
@@ -92,7 +92,7 @@ function RegulatorInner() {
             </Field>
             <div className="form-row">
               <Field label="Organisation name"><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Pharmacie Ibn Sina" /></Field>
-              <Field label="Location"><input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Marrakech" /></Field>
+              <Field label="Location"><input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Tlemcen" /></Field>
             </div>
             <button className="btn btn-primary" disabled={!ethers.isAddress(form.account.trim()) || !form.name.trim()}><Icon name="shield" /> Grant licence</button>
           </form>
